@@ -2,55 +2,73 @@ name: collect-and-deploy
 
 on:
   schedule:
-    - cron: "0 23 * * *"   # 08:00 KST
-    - cron: "0 3 * * *"    # 12:00 KST
-    - cron: "0 9 * * *"    # 18:00 KST
+    - cron: '7 3,9,23 * * *' # 12:07 / 18:07 / 08:07 KST (may be delayed)
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "index.html"
-      - "scripts/**"
-      - ".github/workflows/**"
+    paths: ['index.html', 'scripts/**', 'tests/**', 'requirements.txt', '.github/workflows/**', 'data/**']
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
-  group: pages
+  group: collect-and-pages
   cancel-in-progress: false
 
 jobs:
-  run:
+  collect:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Install
-        run: pip install requests beautifulsoup4 lxml
-      - name: Collect
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/ui.test.cjs
+      - name: Collect official notices
+        env:
+          NTIS_RSS_URL: ${{ secrets.NTIS_RSS_URL }}
+          BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          EXCERPT_MAX: ${{ vars.EXCERPT_MAX || '100' }}
         run: python scripts/collect.py
-      - name: Commit data
+      - name: Validate stored data
+        run: python -c "import sys,json; sys.path.insert(0,'scripts'); from collect import validate; validate(json.load(open('data/notices.json',encoding='utf-8')))"
+      - name: Commit accumulated notices
         run: |
-          git config user.name "rnd-notice-bot"
-          git config user.email "rnd-notice-bot@users.noreply.github.com"
+          git config user.name 'rnd-notice-bot'
+          git config user.email 'rnd-notice-bot@users.noreply.github.com'
           git add data/notices.json
-          git diff --cached --quiet || (git commit -m "data: update notices" && git push)
-      - name: Prepare site
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: collect official notices and source health'
+            git push
+          fi
+      - name: Prepare public site
         run: |
-          mkdir -p _site
+          mkdir -p _site/data
           cp index.html _site/
-          cp -r data _site/
-      - uses: actions/configure-pages@v5
+          cp data/notices.json _site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
       - id: deployment
         uses: actions/deploy-pages@v4

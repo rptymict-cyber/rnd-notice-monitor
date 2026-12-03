@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>연구개발기획팀 R&D 과제 공고 모니터</title>
 <style>
@@ -88,6 +89,7 @@ tr.row.past td{opacity:.82}
 .st-open{background:var(--green-bg);color:var(--green)}
 .st-soon{background:var(--red-bg);color:var(--red)}
 .st-upcoming{background:var(--blue-bg);color:var(--blue)}
+.st-unknown{background:var(--amber-bg);color:var(--amber)}
 .st-closed{background:var(--gray-bg);color:var(--gray)}
 .dl{font-size:13px;font-weight:700;margin-top:3px;color:var(--sub)}
 .dl.red{color:var(--red)}
@@ -266,13 +268,14 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
       <p class="subt">농식품부·농진청 등 정부 R&amp;D 과제 공고의 접수 일정과 변경사항을 한곳에서 확인합니다.</p>
     </div>
     <div class="right">
-      <button class="btn primary" id="refreshBtn"><span class="spin">⟳</span> 지금 갱신</button>
+      <button class="btn primary" id="refreshBtn"><span class="spin">⟳</span> 최신 데이터 다시 불러오기</button>
       <div class="upd">마지막 갱신 <span id="updated">불러오는 중</span></div>
     </div>
   </div>
 
   
   <!-- 대시보드 -->
+  <div id="staleWarning" class="panel" role="alert" style="background:var(--amber-bg);color:var(--amber)" hidden>최신 공고가 반영되지 않았을 수 있습니다. 공식 사이트를 확인하세요</div>
   <section class="page on" id="p-dash">
     <div class="rowlab kl">상태</div>
     <div class="kpis" id="kpis"></div>
@@ -302,10 +305,10 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
       <div class="schedbody">
         <p>다음 자동 수집까지 <b id="next">-</b></p>
         <div id="timeList"></div>
-        <p style="font-size:13px">공식 사이트가 정해진 시각에 자동으로 수집되며, 수집 시각은 지연될 수 있습니다. 이 화면의 "지금 갱신"으로 바로 수집할 수도 있습니다.</p>
+        <p style="font-size:13px">공식 사이트가 정해진 시각에 자동으로 수집되며, 수집 시각은 지연될 수 있습니다. 수동 수집은 관리자가 GitHub Actions에서 실행합니다. 이 화면의 버튼은 배포된 최신 데이터를 다시 불러옵니다.</p>
       </div>
     </details>
-    <details class="legend"><summary>표시 기준 안내</summary><p class="note"><b>상태 배지</b>: 접수 중(마감까지 8일 이상) · 마감 임박(7일 이내) · 예정(접수 시작 전이거나 일정 미정) · 마감·종료. 옆의 <b>D-숫자</b>는 오늘 기준 남은 일수, <b>D+숫자</b>는 지난 일수입니다. 접수 예정 공고의 D-숫자는 접수 시작일까지입니다.<br><b>유형 칩</b>: 사업공고 · 공고 예정 · 수요조사 · 설명회 · 결과·협약 · 기타. 칩을 선택하지 않으면 모든 유형이 보이고, 선택한 칩을 다시 누르면 해제됩니다. "수요조사"는 접수 중 건수에 포함되며 과제 제안만 가능합니다. 연장·정정·재공고는 유형이 아니라 항목에 붙는 보조 태그입니다.<br><b>지난 항목</b>: 오늘부터 거꾸로 센 기간(기본 60일) 안에 마감·종료된 것만 보입니다. 접수 중·마감 임박·예정은 기간과 상관없이 항상 보입니다.<br><b>분류</b>: "R&D 과제"는 연구개발비를 지원하는 과제, "실증·기업지원"은 시험·실증·인증·참여기업 모집 같은 기업 지원 공고입니다.<br>카드를 누르면 공식 원문으로 이동하고, 카톡 공유는 공유용 내용을, 링크 복사는 원문 주소를 복사합니다.</p></details>
+    <details class="legend"><summary>표시 기준 안내</summary><p class="note"><b>상태 배지</b>: 접수 중(마감까지 8일 이상) · 마감 임박(7일 이내) · 예정(접수 시작 전 또는 공고 예정) · 일정 확인 필요(정식공고의 접수 시작·마감일 미확인) · 마감·종료. 마감 시각은 한국 시각(KST) 기준입니다. 옆의 <b>D-숫자</b>는 오늘 기준 남은 일수, <b>D+숫자</b>는 지난 일수입니다. 접수 예정 공고의 D-숫자는 접수 시작일까지입니다.<br><b>유형 칩</b>: 사업공고 · 공고 예정 · 수요조사 · 설명회 · 결과·협약 · 기타. 칩을 선택하지 않으면 모든 유형이 보이고, 선택한 칩을 다시 누르면 해제됩니다. "수요조사"는 접수 중 건수에 포함되며 과제 제안만 가능합니다. 연장·정정·재공고는 유형이 아니라 항목에 붙는 보조 태그입니다.<br><b>지난 항목</b>: 오늘부터 거꾸로 센 기간(기본 60일) 안에 마감·종료된 것만 보입니다. 접수 중·마감 임박·예정은 기간과 상관없이 항상 보입니다.<br><b>분류</b>: "R&D 과제"는 연구개발비를 지원하는 과제, "실증·기업지원"은 시험·실증·인증·참여기업 모집 같은 기업 지원 공고입니다.<br>카드를 누르면 공식 원문으로 이동하고, 카톡 공유는 공유용 내용을, 링크 복사는 원문 주소를 복사합니다.</p></details>
   </section>
 
   <!-- 수집 출처 -->
@@ -342,7 +345,8 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
 <script>
 // ===== 데이터 =====
 // date: 정식공고는 '마감일', 그 외는 '행사일'. null이면 일정 미정.
-const REPO="rptymict-cyber/rnd-notice-monitor";
+const EXCERPT_MAX=100; // 0이면 카드 발췌 숨김; 수집 설정은 META.excerpt_max 우선
+try{localStorage.removeItem("rnd_gh_token");}catch(e){}
 const DEMO=/[?&]demo=1/.test(location.search);
 const DEMO_ITEMS=[{"id": "s1", "demo": true, "flags": ["연장"], "stage": "정식공고", "title": "[시연용] 농기계 자율작업 현장 실증 지원", "org": "시연용", "tags": ["피지컬 AI", "AM Kit"], "date": "2026-12-04", "time": "17:00", "place": "", "facts": ["가상 데이터입니다. '마감 임박' 상태가 어떻게 보이는지 보여 주는 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "실증·기업지원"}, {"id": "s2", "demo": true, "stage": "정식공고", "title": "[시연용] 농업 AI 데이터 활용 연구과제", "org": "시연용", "tags": ["농업 AI"], "date": "2026-12-22", "time": "18:00", "place": "", "facts": ["가상 데이터입니다. '접수 중' 상태가 어떻게 보이는지 보여 주는 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "R&D 과제"}, {"id": "s3", "demo": true, "stage": "정식공고", "title": "[시연용] 스마트팜 데이터 표준화 과제 (오래된 마감 항목)", "org": "시연용", "tags": ["농업 데이터"], "date": "2026-09-30", "time": "", "place": "", "facts": ["가상 데이터입니다. 기간을 넓혀야 보이는 오래된 마감 항목의 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "R&D 과제"}, {"id": "s4", "demo": true, "stage": "정식공고", "title": "[시연용] 첨단 농기계 실증 참여기업 모집", "org": "시연용", "tags": ["농기계 실증"], "start": "2026-12-07", "date": "2026-12-16", "time": "18:00", "place": "", "facts": ["가상 데이터입니다. R&D 과제가 아닌 '실증·기업지원' 공고가 어떻게 구분되어 보이는지 보여 주는 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "실증·기업지원"}, {"id": "s5", "demo": true, "flags": ["재공고"], "stage": "수요조사", "title": "[시연용] 2028년도 농림식품 R&D 수요조사", "org": "시연용", "tags": ["수요조사"], "date": "2026-12-18", "time": "18:00", "place": "", "facts": ["가상 데이터입니다. 정식 공고 전에 연구자·기업이 필요한 기술과 과제를 제안하는 단계의 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "R&D 과제"}, {"id": "s6", "demo": true, "stage": "협약안내", "title": "[시연용] 신규과제 선정기관 협약 체결 안내", "org": "시연용", "tags": ["협약"], "date": "2026-11-28", "time": "", "place": "", "facts": ["가상 데이터입니다. 이미 선정된 기관에만 해당하며 새로 신청할 수 있는 공고가 아닙니다"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "R&D 과제"}];
 let DATA=[], META=null, LOADED=false;
@@ -359,7 +363,7 @@ const STAGE_LABEL = {"정식공고":"사업공고","공모예고":"공고 예정
 const stageLabel = s => STAGE_LABEL[s]||s;
 const isApply = i => i.stage==="정식공고"||i.stage==="수요조사";
 const KPIS = [
-  {k:"all",l:"전체"},{k:"open",l:"접수 중"},{k:"soon",l:"마감 임박",cls:"soon"},{k:"upcoming",l:"예정"},{k:"closed",l:"마감·종료"}
+  {k:"all",l:"전체"},{k:"open",l:"접수 중"},{k:"soon",l:"마감 임박",cls:"soon"},{k:"upcoming",l:"예정"},{k:"unknown",l:"일정 확인 필요"},{k:"closed",l:"마감·종료"}
 ];
 const $ = s => document.querySelector(s);
 
@@ -367,7 +371,7 @@ const $ = s => document.querySelector(s);
 let kpi="all", chip="";
 
 // ===== 유틸 =====
-function ddayOf(d){const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+"T00:00:00")-t)/86400000);}
+function ddayOf(d){const now=new Date(Date.now()+9*3600000);const today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());return Math.round((Date.parse(d+"T00:00:00Z")-today)/86400000);}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2600);}
 function statusOf(i){
@@ -375,6 +379,8 @@ function statusOf(i){
   if(i.stage==="선정결과") return {g:"closed",l:"발표"};
   if(i.stage==="협약안내") return {g:"closed",l:"안내"};
   if(isApply(i)){
+    if(i.stage==="정식공고" && (!i.start || !i.date)) return {g:"unknown",l:"일정 확인 필요"};
+    if(i.date && i.time && Date.now()>=Date.parse(i.date+"T"+i.time+":00+09:00")) return {g:"closed",l:"마감"};
     if(i.start && ddayOf(i.start)>0) return {g:"upcoming",l:"접수 예정"};
     if(d===null) return {g:"upcoming",l:"예정"};
     if(d<0) return {g:"closed",l:"마감"};
@@ -388,6 +394,7 @@ const WD=["일","월","화","수","목","금","토"];
 function fmtDate(d,t){const x=new Date(d+"T00:00:00");return `${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,"0")}.${String(x.getDate()).padStart(2,"0")} (${WD[x.getDay()]})${t?" "+t:""}`;}
 function ddBadge(i){
   const st=statusOf(i);
+  if(st.g==="unknown") return null;
   if(isApply(i) && i.start && ddayOf(i.start)>0){const n=ddayOf(i.start);return {t:"D-"+n,g:"upcoming",tip:"접수 시작까지 "+n+"일"};}
   if(!i.date) return null;
   const d=ddayOf(i.date);
@@ -416,6 +423,7 @@ function dateText(i){
 }
 function dline(i){
   const st=statusOf(i);
+  if(st.g==="unknown") return {t:"일정 확인 필요",c:""};
   if(!i.date) return {t:i.note||"일정 미정",c:""};
   const d=ddayOf(i.date);
   if(d<0) return {t:`${isApply(i)?"마감":"종료"} · ${-d}일 전`,c:""};
@@ -489,7 +497,9 @@ function periodRows(i){
   return out;
 }
 function excerpt(i){
-  return i.summary||(i.facts&&i.facts.length?i.facts.join(" · "):"")||i.note||"";
+  const n=META?.excerpt_max??EXCERPT_MAX;
+  if(n<=0)return "";
+  return String(i.summary||(i.facts&&i.facts.length?i.facts.join(" · "):"")||i.note||"").slice(0,n);
 }
 function cardHTML(i){
     const st=statusOf(i), has=!!i.link, dd=ddBadge(i);
@@ -498,7 +508,7 @@ function cardHTML(i){
       <div class="ctop"><div class="cbadges"><span class="st st-${st.g}">${st.l}</span>${dd?`<span class="dd dd-${dd.g}" title="${dd.tip}">${dd.t}</span>`:""}</div>
         <div class="cact"><button class="ibtn kk" data-act="share" title="카톡 공유용 내용을 복사합니다">💬 카톡 공유</button><button class="ibtn" data-act="link" title="${has?"원문 링크를 복사합니다":"원문 링크가 없어 복사할 수 없습니다"}" ${has?"":"disabled"}>🔗 링크 복사</button></div></div>
       <h3 class="ctitle">${hl(i.title)}</h3>
-      <div class="cexc">${hl(excerpt(i))}</div>
+      ${excerpt(i)?`<div class="cexc">${hl(excerpt(i))}</div>`:""}
       <div class="ctags">${tags}</div>
       <div class="cmeta"><div class="crow"><span class="k">기관</span><span class="v">${hl(i.org)}</span></div>${periodRows(i)}</div>
     </article>`;
@@ -583,66 +593,49 @@ async function loadData(){
     const r=await fetch("data/notices.json?ts="+Date.now(),{cache:"no-store"});
     if(!r.ok)throw new Error("HTTP "+r.status);
     META=await r.json();
-    DATA=(META.items||[]).slice();
+    DATA=(META.items||[]).filter(i=>!i.excluded_reason);
     LOADED=true;
   }catch(e){
-    META=null;DATA=[];LOADED=false;
+    if(!META){DATA=[];LOADED=false;fillOrgs();render();renderStatus();renderSched();}
+    return null;
   }
-  if(DEMO)DATA=DATA.concat(DEMO_ITEMS);
+  if(DEMO)DATA=DATA.concat(DEMO_ITEMS.map(i=>({...i,start:i.start||((i.stage==="정식공고"&&i.date)?"2026-09-01":null)})));
   fillOrgs();render();renderStatus();renderSched();
   return META;
 }
 function renderStatus(){
   const u=META&&fmtUpd(META.updated_at);
+  const active=(META?.sources||[]).filter(x=>x.status!=="disabled");
+  const age=META?.updated_at?Date.now()-Date.parse(META.updated_at):Infinity;
+  $("#staleWarning").hidden=!(age>=26*3600000 || (active.length>0 && active.every(x=>x.status==="fail")));
   $("#updated").textContent=u||(LOADED?"아직 수집 전":"불러오지 못함");
   const st={};((META&&META.sources)||[]).forEach(x=>st[x.id]=x);
   const L={ok:["ok","정상"],empty:["warn","확인 필요"],fail:["bad","실패"],disabled:["wait","연결 대기"],skipped:["wait","건너뜀"]};
   document.querySelectorAll("[data-src]").forEach(el=>{
     const x=st[el.dataset.src];
-    const [c,t]=x?(L[x.status]||["wait",x.status]):["wait","연결 대기"];
+    const [c,t]=x?(x.partial_failure?["warn","확인 필요"]:(L[x.status]||["wait",x.status])):["wait","연결 대기"];
     el.className=c;el.textContent=t;
     el.title=x?(`${x.checked_at?fmtUpd(x.checked_at)+" · ":""}후보 ${x.count}건${x.note?" · "+x.note:""}`):"";
   });
   const act=Object.values(st).filter(x=>x.status!=="disabled");
   $("#srcSum").textContent=META&&act.length?`자동 수집 중 ${act.length}곳 · 정상 ${act.filter(x=>x.status==="ok").length}곳`:"";
   const rows=Object.values(st);
-  $("#srcLog").innerHTML=rows.length?rows.map(x=>{const [c,t]=L[x.status]||["wait",x.status];return `<tr><td>${esc(x.name)}</td><td><span class="${c}">${t}</span></td><td>${x.count}</td><td>${esc(fmtUpd(x.checked_at)||"-")}</td><td style="color:var(--sub)">${esc(x.note||"")}</td></tr>`}).join(""):'<tr><td colspan="5" style="color:var(--sub)">아직 수집 기록이 없습니다.</td></tr>';
+  $("#srcLog").innerHTML=rows.length?rows.map(x=>{const [c,t]=x.partial_failure?["warn","확인 필요"]:(L[x.status]||["wait",x.status]);return `<tr><td>${esc(x.name)}</td><td><span class="${c}">${t}</span></td><td>${x.count}</td><td>${esc(fmtUpd(x.checked_at)||"-")}</td><td style="color:var(--sub)">${esc((x.http_code?"HTTP "+x.http_code+" · ":"")+(x.note||""))}</td></tr>`}).join(""):'<tr><td colspan="5" style="color:var(--sub)">아직 수집 기록이 없습니다.</td></tr>';
 }
 
-// ===== 지금 갱신 =====
-const WF=`https://api.github.com/repos/${REPO}/actions/workflows/collect.yml/dispatches`;
-function getTok(){try{return localStorage.getItem("rnd_gh_token")||"";}catch(e){return "";}}
+// ===== 최신 데이터 다시 불러오기 =====
 $("#refreshBtn").onclick=async function(){
-  const b=this;
-  if(b.disabled)return;
-  // 1) 이미 새로 수집된 데이터가 있으면 먼저 화면에 반영
-  const before=META&&META.updated_at;
-  await loadData();
-  let tok=getTok();
-  if(!tok){
-    tok=(prompt("이 기기에서 처음 수집을 실행합니다.\n관리자에게 받은 GitHub 토큰을 붙여 넣어 주세요.\n(취소하면 지금 올라와 있는 최신 데이터만 불러옵니다.)")||"").trim();
-    if(!tok){toast(META&&META.updated_at&&META.updated_at!==before?"최신 데이터를 불러왔습니다.":"최신 데이터를 다시 불러왔습니다.");return;}
-    try{localStorage.setItem("rnd_gh_token",tok);}catch(e){}
-  }
-  b.disabled=true;b.classList.add("loading");
+  if(this.disabled)return;
+  const before=META?.updated_at;
+  this.disabled=true;this.classList.add("loading");
   try{
-    const r=await fetch(WF,{method:"POST",headers:{"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify({ref:"main"})});
-    if(r.status===401||r.status===403||r.status===404){try{localStorage.removeItem("rnd_gh_token");}catch(e){}throw new Error("토큰이 올바르지 않거나 권한이 없습니다. 다시 눌러 새 토큰을 입력해 주세요.");}
-    if(!r.ok)throw new Error("수집 요청이 거절되었습니다 (HTTP "+r.status+")");
-    toast("수집을 시작했습니다. 보통 1~3분 걸립니다.");
-    const t0=Date.now();
-    while(Date.now()-t0<240000){
-      await new Promise(x=>setTimeout(x,10000));
-      const m=await loadData();
-      if(m&&m.updated_at&&m.updated_at!==before){toast("갱신 완료 — 최신 공고를 불러왔습니다.");return;}
-    }
-    toast("수집이 아직 끝나지 않았습니다. 잠시 뒤 다시 눌러 확인해 주세요.");
-  }catch(e){toast(e.message||"갱신에 실패했습니다.");}
-  finally{b.disabled=false;b.classList.remove("loading");}
+    const result=await loadData();
+    toast(!result?"데이터를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.":result.updated_at!==before?"최신 데이터를 불러왔습니다.":"변경된 데이터가 없습니다. 최신 데이터를 다시 불러왔습니다.");
+  }finally{this.disabled=false;this.classList.remove("loading");}
 };
 
 // ===== 자동 수집 시각(표시 전용) / 다음 수집까지 =====
-function schedTimes(){return (META&&META.schedule_kst)||["08:00","12:00","18:00"];}
+function schedTimes(){return (META&&META.schedule_kst)||["08:07","12:07","18:07"];}
 function tickNext(){
   const times=schedTimes();
   // 한국 시각 기준으로 계산
@@ -654,8 +647,8 @@ function tickNext(){
 }
 function renderSched(){
   const times=schedTimes();
-  $("#schedSum").textContent=`자동 수집 · 매일 ${times.join(" / ")} KST`;
-  $("#timeList").innerHTML=times.map(t=>`<span class="tm">${t}</span>`).join("");
+  $("#schedSum").textContent="자동 수집 · 매일 약 8시·12시·18시 KST";
+  $("#timeList").innerHTML=["약 8시","약 12시","약 18시"].map(t=>`<span class="tm">${t}</span>`).join("");
   tickNext();
 }
 setInterval(tickNext,30000);
