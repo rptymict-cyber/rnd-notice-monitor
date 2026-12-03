@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구개발기획팀 R&D 과제 공고 모니터</title>
+<style>
+:root{
+  --navy:#0e1a3f; --navy2:#1b2b61; --bg:#f4f6fb; --card:#fff; --text:#141b34; --sub:#5b647c; --line:#e3e7f0;
+  --blue:#2149e6; --blue-bg:#e6ecff;
+  --green:#17794a; --green-bg:#dcf5e8;
+  --red:#b3261e; --red-bg:#fde8e6;
+  --gray:#5b647c; --gray-bg:#eceff5;
+  --amber:#8a5a00; --amber-bg:#fff2d6;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5;display:flex;min-height:100vh}
+a{color:var(--blue)}
+/* sidebar */
+.side{width:250px;flex:none;background:var(--navy);color:#fff;padding:22px 18px;display:flex;flex-direction:column}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:26px}
+.logo{width:46px;height:46px;border-radius:12px;background:#2f5bea;display:grid;place-items:center;font-weight:800;font-size:15px}
+.brand b{display:block;font-size:17px}
+.brand span{font-size:12px;color:#aab6dd}
+.nav button{width:100%;text-align:left;background:transparent;border:0;color:#cfd6ee;font:inherit;font-size:15px;padding:12px 14px;border-radius:10px;cursor:pointer;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.nav button.on{background:var(--navy2);color:#fff;font-weight:700}
+.nav button:hover{background:#17245a}
+.side-foot{margin-top:auto;border-top:1px solid #24336b;padding-top:14px;font-size:12.5px;color:#aab6dd}
+/* main */
+.main{flex:1;min-width:0;padding:34px 28px 60px}
+.inner{max-width:1120px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.crumb{color:var(--blue);font-weight:700;font-size:13.5px}
+h1{font-size:38px;line-height:1.15;margin:6px 0 8px;font-weight:800;letter-spacing:-.5px}
+.subt{color:var(--sub);margin:0}
+.right{text-align:right}
+.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:10px 18px;font-size:14.5px;font-weight:600}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary[disabled]{opacity:.7;cursor:wait}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+.spin{display:inline-block}
+.loading .spin{animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.upd{font-size:12.5px;color:var(--sub);margin-top:10px}
+.banner{background:#e9efff;border:1px solid #d3deff;border-radius:10px;padding:12px 16px;margin:22px 0 18px;font-size:14px}
+.banner b{margin-right:6px}
+/* KPI */
+.kpis{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.kpi{text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer}
+.kpi:hover{border-color:#b9c6f5}
+.kpi.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:#f7f9ff}
+.kpi .l{font-size:14px;color:var(--sub)}
+.kpi .n{font-size:34px;font-weight:800;line-height:1.25;margin-top:4px}
+.kpi .n small{font-size:14px;font-weight:600;color:var(--sub);margin-left:3px}
+.kpi.soon .n{color:var(--red)}
+/* panel */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 14px;margin-bottom:16px}
+.panel h2{margin:0 0 4px;font-size:22px}
+.panel .hint{margin:0 0 16px;color:var(--sub);font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters input[type=search],.filters select{font:inherit;font-size:14.5px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.filters input[type=search]{flex:1;min-width:200px}
+.filters input[type=checkbox]{flex:none;min-width:0;width:16px;height:16px;padding:0;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;border:0;background:var(--gray-bg);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chipdesc{font-size:13.5px;color:var(--sub);margin:-2px 2px 10px}
+.chipdesc b{color:var(--text)}
+.chip.zero{opacity:.55}
+.chip.on{background:var(--blue-bg);color:var(--blue);font-weight:700}
+.chip i{font-style:normal;color:var(--sub);font-size:12px;margin-left:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--sub);padding:6px 2px 10px;gap:10px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;color:var(--blue);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:0}
+/* table */
+table{width:100%;border-collapse:collapse}
+thead th{background:#f3f5fa;text-align:left;font-size:13px;color:var(--sub);font-weight:700;padding:11px 14px}
+tbody td{padding:16px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:14.5px}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#fafbff}
+tr.row.past td{opacity:.82}
+.tt{font-weight:700;font-size:15.5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;background:var(--gray-bg);color:var(--gray);border-radius:6px;padding:2px 8px}
+.tag.stage{background:var(--blue-bg);color:var(--blue);font-weight:600}
+.tag.demo{background:var(--amber-bg);color:var(--amber);font-weight:700}
+.st{display:inline-block;border-radius:8px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.st-open{background:var(--green-bg);color:var(--green)}
+.st-soon{background:var(--red-bg);color:var(--red)}
+.st-upcoming{background:var(--blue-bg);color:var(--blue)}
+.st-closed{background:var(--gray-bg);color:var(--gray)}
+.dl{font-size:13px;font-weight:700;margin-top:3px;color:var(--sub)}
+.dl.red{color:var(--red)}
+.ck{white-space:nowrap}
+.stc{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dd{display:inline-block;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:800;border:1.5px solid;background:#fff;white-space:nowrap}
+.dd-soon{color:var(--red);border-color:var(--red)}
+.dd-open{color:var(--green);border-color:var(--green)}
+.dd-upcoming{color:var(--blue);border-color:var(--blue)}
+.dd-closed{color:var(--gray);border-color:#c3c9d6}
+.dr{display:flex;gap:8px;align-items:baseline;margin-bottom:3px}
+.dl-l{font-size:12.5px;color:var(--sub);min-width:46px;flex:none}
+.dv{font-size:14.5px;font-weight:800}
+.dv.red{color:var(--red)}
+.pl{font-size:12.5px;color:var(--sub);margin-top:2px}
+.sbtn{display:block;width:100%;font:inherit;font-size:13px;font-weight:700;border:1px solid #cfd6e6;background:#fff;color:var(--text);border-radius:9px;padding:7px 10px;margin-bottom:6px;cursor:pointer;text-align:left;white-space:nowrap}
+.sbtn:hover{border-color:var(--blue);background:var(--blue-bg)}
+.sbtn.kk{background:#fee500;border-color:#f0d800;color:#2b2b2b}
+.sbtn.kk:hover{background:#f7de00;border-color:#d9c500}
+.sbtn:disabled{opacity:.45;cursor:not-allowed;background:#f3f5fa}
+.sbtn:focus-visible,a.tt:focus-visible,.chip:focus-visible,.kpi:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+details.legend{margin:6px 0 4px;font-size:13.5px;color:var(--sub)}
+details.legend summary{cursor:pointer;font-weight:700}
+.ib{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;font-size:15px;cursor:pointer;margin-right:6px}
+.ib:hover{background:var(--blue-bg)}
+.ib:disabled{opacity:.4;cursor:not-allowed}
+.shr{white-space:nowrap}
+tr.row.go{cursor:pointer}
+tr.row.go:hover td{background:#f6f8ff}
+a.tt{color:inherit;text-decoration:none;font-weight:700}
+tr.row.go:hover a.tt{color:var(--blue);text-decoration:underline}
+.go-ic{font-size:18px;font-weight:700;color:var(--blue)}
+.go-ic.off{color:var(--gray)}
+.ckl{font-size:13px;color:var(--sub);display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.ckl input{accent-color:var(--blue);cursor:pointer}
+.chev{color:var(--sub);width:30px;text-align:center}
+tr.dtl td{background:#f8f9fd;padding:16px 20px 20px}
+.dtl h4{margin:0 0 6px;font-size:13px;color:var(--blue)}
+.dtl ul{margin:0 0 12px;padding-left:18px;font-size:14px}
+.dtl .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.dtl .orig{background:var(--blue);color:#fff;text-decoration:none;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:700}
+.dtl .meta{font-size:12.5px;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);padding:34px}
+details.sched{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px}
+details.sched summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.sched p{font-size:14px;color:var(--sub);margin:10px 0 0}
+.note{font-size:12.5px;color:var(--sub);margin:14px 2px 0}
+/* sources */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.src{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.src b{font-size:16.5px}
+.src p{margin:6px 0 12px;font-size:14px;color:var(--sub)}
+.src .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.src a{font-weight:700;font-size:14px}
+.ok,.bad,.warn{font-size:12px;border-radius:6px;padding:2px 8px;font-weight:700}
+.ok{background:#e6f4ea;color:#1e7a3c}.bad{background:#fdecea;color:#c5221f}.warn{background:var(--amber-bg);color:var(--amber)}
+.srclog{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:18px}.srclog th,.srclog td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,#e5e7eb)}
+.wait{font-size:12px;background:var(--amber-bg);color:var(--amber);border-radius:6px;padding:2px 8px;font-weight:700}
+.tag.flag{background:var(--amber-bg);color:var(--amber)}
+.tag.kind.rd{background:#efe8ff;color:#5b3cc4}
+.tag.kind.biz{background:var(--green-bg);color:var(--green)}
+.gh{font-size:16px;margin:22px 0 10px}
+.gh span{font-size:12.5px;color:var(--sub);font-weight:500;margin-left:8px}
+.vf{font-size:12px;border-radius:6px;padding:2px 8px;font-weight:700;white-space:nowrap}
+.vf-ok{background:var(--green-bg);color:var(--green)}
+.vf-warn{background:var(--amber-bg);color:var(--amber)}
+.vf-none{background:var(--gray-bg);color:var(--gray)}
+.vn{font-size:13px;color:var(--sub);background:#f8f9fd;border-radius:8px;padding:8px 10px}
+.tm{display:inline-flex;gap:6px;align-items:center;background:var(--blue-bg);color:var(--blue);font-weight:700;border-radius:999px;padding:6px 8px 6px 14px;margin:0 8px 8px 0}
+.tm button{border:0;background:none;color:var(--blue);cursor:pointer;font-size:13px}
+.addt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.addt input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.schedbody{margin-top:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#161d38;color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:10}
+.toast.show{opacity:1}
+.page{display:none}.page.on{display:block}
+@media(max-width:900px){
+  body{flex-direction:column}
+  .side{width:100%;flex-direction:row;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+  .brand{margin:0}.nav{display:flex;gap:6px}.nav button{width:auto;margin:0;padding:8px 12px}
+  .side-foot{display:none}
+  .main{padding:20px 14px 50px}h1{font-size:28px}
+  thead{display:none}
+  tbody td{display:block;border-top:0;padding:4px 14px}
+  tr.row{display:block;border-top:1px solid var(--line);padding:12px 0}
+  tr.dtl{display:block}tr.dtl td{display:block}
+  .shr{padding-top:8px;display:flex;gap:8px}
+  .sbtn{width:auto;margin-bottom:0}
+  .dr{margin-bottom:2px}
+  .chev{display:none}
+}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:6px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 24px 18px;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.card.go:hover{border-color:#b9c6f5;box-shadow:0 6px 22px rgba(33,73,230,.10)}
+.card.past{opacity:.85}
+.card .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.card .cbadges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.card .cact{display:flex;gap:6px}
+.ibtn{font:inherit;font-size:13px;font-weight:700;border:1px solid #cfd6e6;background:#fff;color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.ibtn:hover{border-color:var(--blue);background:var(--blue-bg)}
+.ibtn.kk{background:#fee500;border-color:#f0d800;color:#2b2b2b}
+.ibtn:disabled{opacity:.45;cursor:not-allowed}
+.card .ctitle{font-size:21px;line-height:1.38;font-weight:800;letter-spacing:-.02em;color:var(--text);margin:0 0 10px;word-break:keep-all}
+.card.go:hover .ctitle{color:var(--blue)}
+.card .cexc{font-size:14.5px;line-height:1.6;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:46px;margin-bottom:6px}
+.card .ctags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.card .cmeta{margin-top:auto;padding-top:14px}
+.card .crow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;font-size:14.5px}
+.card .crow+.crow{border-top:1px solid var(--line)}
+.card .crow .k{color:var(--sub)}
+.card .crow .v{font-weight:800;text-align:right}
+.card .crow .v.red{color:var(--red)}
+mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-width:0;padding:18px 18px 14px}.card .ctop{flex-wrap:wrap}.card .cact{width:100%}.card .cact .ibtn{flex:1;text-align:center}.dds{display:grid !important;grid-template-columns:1fr 1fr;gap:8px}.dds select{max-width:none;width:100%}.sortlab{display:none}.card .ctitle{font-size:20px}}
+
+.searchbox{position:relative;margin-bottom:16px}
+.searchbox .mag{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.6;pointer-events:none}
+.searchbox input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:15px 44px 15px 46px;border:1.5px solid #cfd6e6;border-radius:14px;background:#fff;color:var(--text)}
+.searchbox input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.qx{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:var(--gray-bg);color:var(--sub);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px}
+.rowlab{font-size:13px;font-weight:800;color:var(--sub);flex:none}
+.kl{margin-top:22px;margin-bottom:-8px}
+.kpis{margin-top:14px !important}
+.chiprow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.chiprow .chips{margin-bottom:0;flex-wrap:wrap}
+.chip{background:#fff !important;border:1.5px solid #cfd6e6 !important;font-weight:600;padding:8px 15px !important}
+.chip:hover{border-color:var(--blue) !important;background:var(--blue-bg) !important}
+.chip.on{background:var(--blue) !important;border-color:var(--blue) !important;color:#fff !important;font-weight:800}
+.chip.on::before{content:"✓ "}
+.chip.on i{color:#dbe4ff}
+.chip.zero{opacity:.5}
+.bar{border-top:1px solid var(--line);margin-top:6px;padding-top:12px !important}
+.bar .cnt{font-weight:800;color:var(--text);font-size:15px}
+.reset{font:inherit;font-size:13px;color:var(--blue);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+.dds{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dds select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--sub);max-width:150px}
+.sortlab{font-size:13px;margin-left:6px}
+@media(max-width:860px){
+  .chiprow{flex-direction:column;align-items:flex-start;gap:6px}
+  .chiprow .chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .chip{white-space:nowrap;flex:none}
+  .dds{margin-left:0;width:100%}
+}
+.chipdesc{display:flex;gap:10px;align-items:flex-start;background:var(--blue-bg);border:1px solid #c5d3ff;border-left:5px solid var(--blue);border-radius:12px;padding:13px 16px;margin:4px 0 12px !important;font-size:15px !important;line-height:1.55;color:var(--text) !important}
+.chipdesc[hidden]{display:none}
+.chipdesc::before{content:"ℹ️";flex:none;font-size:16px;line-height:1.5}
+.chipdesc b{color:var(--blue) !important;font-weight:800;font-size:15.5px}
+.fcnt{display:inline-block;min-width:20px;text-align:center;background:#ff5a7a;color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 6px;margin-left:4px}
+.fcnt:empty{display:none}
+.heart{font:inherit;font-size:20px;line-height:1;border:0;background:none;cursor:pointer;color:#9aa3b8;padding:4px 6px;border-radius:50%}
+.heart:hover{background:#ffe9ee;color:#ff5a7a}
+.heart.on{color:#ff3d68}
+.card{position:relative}
+.card .ctop{padding-right:46px}
+.heart{position:absolute;top:14px;right:14px;font-size:30px !important;padding:2px 8px !important;z-index:1}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><div class="logo">R&amp;D</div><div><b>과제 공고 모니터</b><span>연구개발기획팀</span></div></div>
+  <nav class="nav">
+    <button class="on" data-page="dash">▤ 공고 대시보드</button>
+    <button data-page="fav">♥ 관심 공고 <span class="fcnt" id="favCnt"></span></button>
+    <button data-page="src">◎ 수집 출처</button>
+  </nav>
+  <div class="side-foot">TYMICT 연구개발기획팀<br>오늘 <span id="today"></span> 기준</div>
+</aside>
+
+<main class="main"><div class="inner">
+  <div class="top">
+    <div>
+      <div class="crumb">TYMICT 연구개발기획팀</div>
+      <h1>R&amp;D 과제 공고 모니터</h1>
+      <p class="subt">농식품부·농진청 등 정부 R&amp;D 과제 공고의 접수 일정과 변경사항을 한곳에서 확인합니다.</p>
+    </div>
+    <div class="right">
+      <button class="btn primary" id="refreshBtn"><span class="spin">⟳</span> 지금 갱신</button>
+      <div class="upd">마지막 갱신 <span id="updated">불러오는 중</span></div>
+    </div>
+  </div>
+
+  
+  <!-- 대시보드 -->
+  <section class="page on" id="p-dash">
+    <div class="rowlab kl">상태</div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel">
+      <h2>과제 공고 목록</h2>
+      <p class="hint">카드를 누르면 공식 원문으로 바로 이동합니다. 원문 링크가 아직 없는 항목은 이동하지 않습니다.</p>
+      <div class="searchbox"><span class="mag">🔍</span><input type="search" id="q" placeholder="공고명·내용·기관 검색" autocomplete="off"><button type="button" id="qClear" class="qx" title="검색어 지우기" hidden>✕</button></div>
+      <div class="chiprow"><span class="rowlab">유형</span><div class="chips" id="chips"></div></div>
+      <div class="chipdesc" id="chipdesc" hidden></div>
+      <div class="bar"><span id="count" class="cnt"></span><button type="button" id="reset" class="reset" hidden>필터 초기화</button>
+        <span class="dds"><select id="fOrg"><option value="">전체 기관</option></select><select id="fKind"><option value="">전체 분류</option><option>R&amp;D 과제</option><option>실증·기업지원</option></select><select id="fPeriod" title="오늘부터 거꾸로 며칠 안에 마감·종료된 항목까지 보여줄지 정합니다. 접수 중·마감 임박·예정 항목은 이 설정과 상관없이 항상 보입니다.">
+          <option value="none">지난 항목 안 보기</option>
+          <option value="7">지난 항목 7일</option>
+          <option value="30">지난 항목 30일</option>
+          <option value="60" selected>지난 항목 60일</option>
+          <option value="90">지난 항목 90일</option>
+          <option value="180">지난 항목 6개월</option>
+          <option value="365">지난 항목 1년</option>
+          <option value="all">지난 항목 전체 기간</option>
+        </select><span class="sortlab">정렬</span><select id="fSort"><option value="date">일정 가까운 순</option><option value="org">기관순</option></select></span></div>
+      <div class="cards" id="cards"></div>
+    </div>
+
+    <details class="sched">
+      <summary id="schedSum"></summary>
+      <div class="schedbody">
+        <p>다음 자동 수집까지 <b id="next">-</b></p>
+        <div id="timeList"></div>
+        <p style="font-size:13px">공식 사이트가 정해진 시각에 자동으로 수집되며, 수집 시각은 지연될 수 있습니다. 이 화면의 "지금 갱신"으로 바로 수집할 수도 있습니다.</p>
+      </div>
+    </details>
+    <details class="legend"><summary>표시 기준 안내</summary><p class="note"><b>상태 배지</b>: 접수 중(마감까지 8일 이상) · 마감 임박(7일 이내) · 예정(접수 시작 전이거나 일정 미정) · 마감·종료. 옆의 <b>D-숫자</b>는 오늘 기준 남은 일수, <b>D+숫자</b>는 지난 일수입니다. 접수 예정 공고의 D-숫자는 접수 시작일까지입니다.<br><b>유형 칩</b>: 사업공고 · 공고 예정 · 수요조사 · 설명회 · 결과·협약 · 기타. 칩을 선택하지 않으면 모든 유형이 보이고, 선택한 칩을 다시 누르면 해제됩니다. "수요조사"는 접수 중 건수에 포함되며 과제 제안만 가능합니다. 연장·정정·재공고는 유형이 아니라 항목에 붙는 보조 태그입니다.<br><b>지난 항목</b>: 오늘부터 거꾸로 센 기간(기본 60일) 안에 마감·종료된 것만 보입니다. 접수 중·마감 임박·예정은 기간과 상관없이 항상 보입니다.<br><b>분류</b>: "R&D 과제"는 연구개발비를 지원하는 과제, "실증·기업지원"은 시험·실증·인증·참여기업 모집 같은 기업 지원 공고입니다.<br>카드를 누르면 공식 원문으로 이동하고, 카톡 공유는 공유용 내용을, 링크 복사는 원문 주소를 복사합니다.</p></details>
+  </section>
+
+  <!-- 수집 출처 -->
+  <section class="page" id="p-fav">
+    <div class="panel">
+      <h2>관심 공고</h2>
+      <p class="hint">카드의 ♡를 누르면 여기에 모입니다. 이 기기의 브라우저에만 저장되며, 지난 항목 기간 설정과 상관없이 계속 보입니다.</p>
+      <div class="cards" id="favCards"></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-src">
+    <div class="panel">
+      <h2>수집 출처</h2>
+      <p class="hint">자동으로 확인하는 공식 채널입니다. 상태 배지는 마지막 수집 결과이며, 마우스를 올리면 자세한 내용이 보입니다. <b id="srcSum"></b></p>
+      <h3 class="gh">핵심 출처<span>처음 요청하신 범위 · 항상 수집</span></h3>
+      <div class="grid2">
+        <div class="src"><div class="row"><b>농림축산식품부</b><span class="wait" data-src="mafra">연결 대기</span></div><p>R&amp;D 시행계획, 신규 지원 공고, 보도자료</p><a href="https://www.mafra.go.kr" target="_blank" rel="noopener">공식 사이트 ↗</a></div>
+        <div class="src"><div class="row"><b>농촌진흥청</b><span class="wait" data-src="rda">연결 대기</span></div><p>농업과학기술 연구개발 신규과제 공모, 공고·공지사항</p><a href="https://www.rda.go.kr" target="_blank" rel="noopener">공식 사이트 ↗</a></div>
+        <div class="src"><div class="row"><b>농림식품기술기획평가원(IPET)</b><span class="wait" data-src="ipet">연결 대기</span></div><p>농식품 R&amp;D 사업 공고, 설명회, 전문기관 안내</p><a href="https://www.ipet.re.kr" target="_blank" rel="noopener">공식 사이트 ↗</a></div>
+        <div class="src"><div class="row"><b>범부처통합연구지원시스템(IRIS)</b><span class="wait" data-src="iris">연결 대기</span></div><p>여러 부처 공고의 접수처. 접수예정·접수중·마감 상태와 첨부파일</p><a href="https://www.iris.go.kr" target="_blank" rel="noopener">공식 사이트 ↗</a></div>
+        <div class="src"><div class="row"><b>IITP · 과학기술정보통신부</b><span class="wait" data-src="iitp">연결 대기</span></div><p>피지컬AI 등 ICT 연구개발 사업 공고, 설명회</p><a href="https://www.iitp.kr" target="_blank" rel="noopener">공식 사이트 ↗</a></div>
+        <div class="src"><div class="row"><b>수동 입력 (뉴스·단톡방 공유)</b><span class="ok">사용 중</span></div><p>자동 수집이 어려운 소식은 담당자가 직접 추가하고, 공식 원문과 대조한 뒤 반영</p></div>
+      </div>
+      <h3 class="gh">수집 기록<span>마지막 수집 결과</span></h3>
+      <table class="srclog"><thead><tr><th>출처</th><th style="width:90px">결과</th><th style="width:70px">후보</th><th style="width:150px">확인 시각</th><th>비고</th></tr></thead><tbody id="srcLog"></tbody></table>
+      <h3 class="gh">확장 후보<span>추가 검토 중인 출처 · R&amp;D가 아닌 기업지원 공고가 섞입니다</span></h3>
+      <div class="grid2" id="extGrid"></div>
+    </div>
+  </section>
+</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== 데이터 =====
+// date: 정식공고는 '마감일', 그 외는 '행사일'. null이면 일정 미정.
+const REPO="rptymict-cyber/rnd-notice-monitor";
+const DEMO=/[?&]demo=1/.test(location.search);
+const DEMO_ITEMS=[{"id": "s1", "demo": true, "flags": ["연장"], "stage": "정식공고", "title": "[시연용] 농기계 자율작업 현장 실증 지원", "org": "시연용", "tags": ["피지컬 AI", "AM Kit"], "date": "2026-12-04", "time": "17:00", "place": "", "facts": ["가상 데이터입니다. '마감 임박' 상태가 어떻게 보이는지 보여 주는 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "실증·기업지원"}, {"id": "s2", "demo": true, "stage": "정식공고", "title": "[시연용] 농업 AI 데이터 활용 연구과제", "org": "시연용", "tags": ["농업 AI"], "date": "2026-12-22", "time": "18:00", "place": "", "facts": ["가상 데이터입니다. '접수 중' 상태가 어떻게 보이는지 보여 주는 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "R&D 과제"}, {"id": "s3", "demo": true, "stage": "정식공고", "title": "[시연용] 스마트팜 데이터 표준화 과제 (오래된 마감 항목)", "org": "시연용", "tags": ["농업 데이터"], "date": "2026-09-30", "time": "", "place": "", "facts": ["가상 데이터입니다. 기간을 넓혀야 보이는 오래된 마감 항목의 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "R&D 과제"}, {"id": "s4", "demo": true, "stage": "정식공고", "title": "[시연용] 첨단 농기계 실증 참여기업 모집", "org": "시연용", "tags": ["농기계 실증"], "start": "2026-12-07", "date": "2026-12-16", "time": "18:00", "place": "", "facts": ["가상 데이터입니다. R&D 과제가 아닌 '실증·기업지원' 공고가 어떻게 구분되어 보이는지 보여 주는 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "실증·기업지원"}, {"id": "s5", "demo": true, "flags": ["재공고"], "stage": "수요조사", "title": "[시연용] 2028년도 농림식품 R&D 수요조사", "org": "시연용", "tags": ["수요조사"], "date": "2026-12-18", "time": "18:00", "place": "", "facts": ["가상 데이터입니다. 정식 공고 전에 연구자·기업이 필요한 기술과 과제를 제안하는 단계의 예시"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "R&D 과제"}, {"id": "s6", "demo": true, "stage": "협약안내", "title": "[시연용] 신규과제 선정기관 협약 체결 안내", "org": "시연용", "tags": ["협약"], "date": "2026-11-28", "time": "", "place": "", "facts": ["가상 데이터입니다. 이미 선정된 기관에만 해당하며 새로 신청할 수 있는 공고가 아닙니다"], "todo": ["실제 정보 아님"], "source": "시연용", "link": "", "kind": "R&D 과제"}];
+let DATA=[], META=null, LOADED=false;
+// 칩 = 자료 종류. 선택하면 아래 설명 줄에 뜻이 표시됨
+const CHIPS = [
+  {n:"사업공고",s:["정식공고"],d:"신청 접수 기간과 마감일이 확정된 공고입니다. 신청 가능한 공고와 이미 마감된 공고가 함께 들어 있습니다."},
+  {n:"공고 예정",s:["공모예고"],d:"공고가 올라오기 전에 기관이 미리 알리는 사전 안내입니다(기관에 따라 공모예고·사전공고라고도 부릅니다). 아직 신청은 할 수 없습니다."},
+  {n:"수요조사",s:["수요조사"],d:"정부가 앞으로 추진할 과제를 정하기 위해 연구자·기업에게 필요한 기술과 과제를 제안받는 절차입니다. 공고보다 앞 단계이며, 제안한다고 과제에 선정되는 것은 아닙니다."},
+  {n:"설명회",s:["설명회"],d:"사업 내용과 참여 절차를 설명하는 자리입니다. 공고 전이나 후에 열립니다."},
+  {n:"결과·협약",s:["선정결과","협약안내"],d:"선정결과 발표와 선정된 과제의 협약 안내입니다. 새로 신청할 수 있는 공고가 아닙니다."},
+  {n:"기타",s:["예산안","행사","RFP"],d:"예산안, 포럼·행사처럼 위 유형에 들지 않는 소식입니다."}
+];
+const STAGE_LABEL = {"정식공고":"사업공고","공모예고":"공고 예정"};
+const stageLabel = s => STAGE_LABEL[s]||s;
+const isApply = i => i.stage==="정식공고"||i.stage==="수요조사";
+const KPIS = [
+  {k:"all",l:"전체"},{k:"open",l:"접수 중"},{k:"soon",l:"마감 임박",cls:"soon"},{k:"upcoming",l:"예정"},{k:"closed",l:"마감·종료"}
+];
+const $ = s => document.querySelector(s);
+
+// ===== 상태 =====
+let kpi="all", chip="";
+
+// ===== 유틸 =====
+function ddayOf(d){const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+"T00:00:00")-t)/86400000);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2600);}
+function statusOf(i){
+  const d=i.date?ddayOf(i.date):null;
+  if(i.stage==="선정결과") return {g:"closed",l:"발표"};
+  if(i.stage==="협약안내") return {g:"closed",l:"안내"};
+  if(isApply(i)){
+    if(i.start && ddayOf(i.start)>0) return {g:"upcoming",l:"접수 예정"};
+    if(d===null) return {g:"upcoming",l:"예정"};
+    if(d<0) return {g:"closed",l:"마감"};
+    if(d<=7) return {g:"soon",l:"마감 임박"};
+    return {g:"open",l:"접수 중"};
+  }
+  if(d===null||d>=0) return {g:"upcoming",l:"예정"};
+  return {g:"closed",l:"종료"};
+}
+const WD=["일","월","화","수","목","금","토"];
+function fmtDate(d,t){const x=new Date(d+"T00:00:00");return `${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,"0")}.${String(x.getDate()).padStart(2,"0")} (${WD[x.getDay()]})${t?" "+t:""}`;}
+function ddBadge(i){
+  const st=statusOf(i);
+  if(isApply(i) && i.start && ddayOf(i.start)>0){const n=ddayOf(i.start);return {t:"D-"+n,g:"upcoming",tip:"접수 시작까지 "+n+"일"};}
+  if(!i.date) return null;
+  const d=ddayOf(i.date);
+  if(d===0) return {t:"D-Day",g:st.g==="closed"?"closed":"soon",tip:"오늘"};
+  if(d>0) return {t:"D-"+d,g:st.g,tip:d+"일 남음"};
+  return {t:"D+"+(-d),g:"closed",tip:(-d)+"일 지남"};
+}
+function dateBlock(i){
+  const st=statusOf(i), red=st.g==="soon";
+  const L=(l,v,r)=>`<div class="dr"><span class="dl-l">${l}</span><b class="dv ${r?"red":""}">${v}</b></div>`;
+  let out="";
+  if(isApply(i)){
+    if(i.start) out+=L("접수 시작",fmtDate(i.start,""),false);
+    out+=i.date?L("마감",fmtDate(i.date,i.time),red):L("마감","일정 미정",false);
+  }else{
+    const lab={"설명회":"행사","행사":"행사","공모예고":"공고 예정","선정결과":"발표","협약안내":"안내","예산안":"발표"}[i.stage]||stageLabel(i.stage);
+    out+=i.date?L(lab,fmtDate(i.date,i.time),false):L("일정","미정",false);
+  }
+  if(i.place) out+=`<div class="pl">${esc(i.place)}</div>`;
+  if(!i.date && i.note) out+=`<div class="pl">${esc(i.note)}</div>`;
+  return out;
+}
+function dateText(i){
+  if(!i.date) return "일정 미정";
+  return (isApply(i)?"마감 ":"")+i.date+(i.time?" "+i.time:"");
+}
+function dline(i){
+  const st=statusOf(i);
+  if(!i.date) return {t:i.note||"일정 미정",c:""};
+  const d=ddayOf(i.date);
+  if(d<0) return {t:`${isApply(i)?"마감":"종료"} · ${-d}일 전`,c:""};
+  return {t:`${d===0?"D-DAY":"D-"+d} · ${isApply(i)?"마감":stageLabel(i.stage)}`,c:st.g==="soon"?"red":""};
+}
+
+// ===== 필터 =====
+function pass(i,o={}){
+  const g=o.g||kpi;
+  if(!o.ignoreStage && chip){
+    const grp=CHIPS.find(c=>c.n===chip);
+    if(grp && !grp.s.includes(i.stage)) return false;
+  }
+  if($("#fOrg").value && i.org!==$("#fOrg").value) return false;
+  if($("#fKind").value && i.kind!==$("#fKind").value) return false;
+  const q=$("#q").value.trim().toLowerCase();
+  if(q && !(i.title+" "+i.org+" "+i.tags.join(" ")+" "+(i.facts||[]).join(" ")+" "+(i.summary||"")+" "+(i.note||"")).toLowerCase().includes(q)) return false;
+  const st=statusOf(i);
+  if(g!=="all" && st.g!==g) return false;
+  if(st.g==="closed"){
+    const per=$("#fPeriod").value;
+    if(per==="none") return false;
+    if(per!=="all" && i.date && -ddayOf(i.date)>Number(per)) return false;
+  }
+  return true;
+}
+function sorted(list){
+  if($("#fSort").value==="org") return list.slice().sort((a,b)=>a.org.localeCompare(b.org,"ko"));
+  return list.slice().sort((a,b)=>{
+    const ga=statusOf(a).g==="closed", gb=statusOf(b).g==="closed";
+    if(ga!==gb) return ga?1:-1;
+    const da=a.date?ddayOf(a.date):null, db=b.date?ddayOf(b.date):null;
+    if(!ga){ return (da===null?1e9:da)-(db===null?1e9:db); }
+    return (db===null?-1e9:db)-(da===null?-1e9:da);
+  });
+}
+
+// ===== 렌더 =====
+function renderKpis(){
+  $("#kpis").innerHTML=KPIS.map(x=>{
+    const n=DATA.filter(i=>pass(i,{g:x.k})).length;
+    return `<button class="kpi ${x.cls||""} ${kpi===x.k?"on":""}" data-k="${x.k}"><div class="l">${x.l}</div><div class="n">${n}<small>건</small></div></button>`;
+  }).join("");
+}
+function renderChips(){
+  const base=DATA.filter(i=>pass(i,{ignoreStage:true}));
+  const items=[...CHIPS.map(c=>({n:c.n,c:base.filter(i=>c.s.includes(i.stage)).length,d:c.d}))];
+  $("#chips").innerHTML=items.map(x=>`<button class="chip ${chip===x.n?"on":""} ${x.c===0&&chip!==x.n?"zero":""}" data-c="${x.n}" title="${esc(x.d)}">${x.n}<i>${x.c}</i></button>`).join("");
+  const cur=items.find(x=>x.n===chip);
+  $("#chipdesc").hidden=!cur;$("#chipdesc").innerHTML=cur?`<b>${esc(cur.n)}</b> — ${esc(cur.d)}`:"";
+}
+function hl(t){
+  const q=$("#q").value.trim();
+  const e=esc(t);if(!q)return e;
+  try{return e.replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),m=>`<mark>${m}</mark>`);}catch(x){return e;}
+}
+function periodRows(i){
+  const st=statusOf(i), red=st.g==="soon";
+  const R=(k,v,r)=>`<div class="crow"><span class="k">${k}</span><span class="v ${r?"red":""}">${v}</span></div>`;
+  let out="";
+  if(isApply(i)){
+    const a=i.start?fmtDate(i.start,"").replace(/\s*\(.\)/,""):"";
+    const b=i.date?fmtDate(i.date,i.time):"";
+    const lab=i.stage==="수요조사"?"조사기간":"접수기간";
+    out+=R(lab,i.date?((a?a+" ~ ":"~ ")+b):"일정 미정",red);
+  }else{
+    const lab={"설명회":"행사 일시","행사":"행사 일시","공모예고":"공고 예정","선정결과":"발표일","협약안내":"안내일","예산안":"발표일"}[i.stage]||stageLabel(i.stage);
+    out+=R(lab,i.date?fmtDate(i.date,i.time):"미정",false);
+  }
+  if(i.place)out+=R("장소",esc(i.place),false);
+  return out;
+}
+function excerpt(i){
+  return i.summary||(i.facts&&i.facts.length?i.facts.join(" · "):"")||i.note||"";
+}
+function cardHTML(i){
+    const st=statusOf(i), has=!!i.link, dd=ddBadge(i);
+    const tags=[`<span class="tag stage">${esc(stageLabel(i.stage))}</span>`].concat(i.demo?['<span class="tag demo">시연용</span>']:[]).concat((i.flags||[]).map(f=>`<span class="tag flag">${esc(f)}</span>`)).concat(i.kind?[`<span class="tag kind ${i.kind==="R&D 과제"?"rd":"biz"}">${esc(i.kind)}</span>`]:[]).join("");
+    return `<article class="card ${st.g==="closed"?"past":""} ${has?"go":"nolink"}" data-id="${i.id}"><button class="heart ${isFav(i.id)?"on":""}" data-act="fav" title="${isFav(i.id)?"관심 공고에서 빼기":"관심 공고에 담기"}" aria-label="관심 공고">${isFav(i.id)?"♥":"♡"}</button>
+      <div class="ctop"><div class="cbadges"><span class="st st-${st.g}">${st.l}</span>${dd?`<span class="dd dd-${dd.g}" title="${dd.tip}">${dd.t}</span>`:""}</div>
+        <div class="cact"><button class="ibtn kk" data-act="share" title="카톡 공유용 내용을 복사합니다">💬 카톡 공유</button><button class="ibtn" data-act="link" title="${has?"원문 링크를 복사합니다":"원문 링크가 없어 복사할 수 없습니다"}" ${has?"":"disabled"}>🔗 링크 복사</button></div></div>
+      <h3 class="ctitle">${hl(i.title)}</h3>
+      <div class="cexc">${hl(excerpt(i))}</div>
+      <div class="ctags">${tags}</div>
+      <div class="cmeta"><div class="crow"><span class="k">기관</span><span class="v">${hl(i.org)}</span></div>${periodRows(i)}</div>
+    </article>`;
+  }
+
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem("rnd_fav")||"[]");if(!Array.isArray(FAV))FAV=[];}catch(e){FAV=[];}
+function isFav(id){return FAV.includes(id);}
+function saveFav(){try{localStorage.setItem("rnd_fav",JSON.stringify(FAV));}catch(e){}}
+function renderFav(){
+  const list=sorted(DATA.filter(i=>isFav(i.id)));
+  $("#favCnt").textContent=FAV.length||"";
+  $("#favCards").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty" style="grid-column:1/-1">아직 담은 공고가 없습니다.<br>목록 카드 오른쪽 위의 ♡를 눌러 보세요.</div>';
+}
+function render(){
+  renderFav();
+  renderKpis(); renderChips();
+  $("#qClear").hidden=!$("#q").value;
+  $("#reset").hidden=!($("#q").value||chip||$("#fOrg").value||$("#fKind").value||kpi!=="all");
+  const list=sorted(DATA.filter(i=>pass(i)));
+  $("#count").textContent=`${list.length}건`;
+  if(!list.length){ $("#cards").innerHTML=`<div class="empty" style="grid-column:1/-1">${LOADED?"조건에 맞는 항목이 없습니다.":"데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."}</div>`; return; }
+  $("#cards").innerHTML=list.map(cardHTML).join("");
+}
+
+// ===== 카톡 공유 =====
+function copyText(text,msg){
+  const done=()=>toast(msg);
+  const fb=()=>{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("복사 실패: 직접 선택해서 복사해 주세요.");}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fb);}else fb();
+}
+function buildShareText(i){
+  const st=statusOf(i), dl=dline(i);
+  const L=[`📌 ${i.title}`,"","■ 주요 내용"];
+  i.facts.forEach(f=>L.push(`- ${f}`));
+  L.push("","■ 일정");
+  L.push(`- ${dateText(i)} (${dl.t})`);
+  if(i.place) L.push(`- 장소: ${i.place}`);
+  L.push("","■ 구분",`- [${stageLabel(i.stage)}·${st.l}] ${i.org}`);
+  L.push("","※ 공식 원문 확인 전 정보입니다.");
+  L.push("",i.link?`→ 원문: ${i.link}`:"→ 원문 링크 미확보");
+  return L.join("\n");
+}
+
+// ===== 이벤트 =====
+$("#kpis").addEventListener("click",e=>{
+  const b=e.target.closest(".kpi"); if(!b) return;
+  kpi=b.dataset.k;
+  if(kpi==="closed" && $("#fPeriod").value==="none") $("#fPeriod").value="60";
+  render();
+});
+$("#qClear").onclick=()=>{$("#q").value="";render();$("#q").focus();};
+$("#reset").onclick=()=>{$("#q").value="";$("#fOrg").value="";$("#fKind").value="";chip="";kpi="all";render();};
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!b) return; chip=(chip===b.dataset.c)?"":b.dataset.c; render();});
+function onCardClick(e){
+  const act=e.target.closest("button[data-act]");
+  const row=e.target.closest(".card"); if(!row) return;
+  const it=DATA.find(x=>x.id===row.dataset.id);
+  if(act){
+    if(act.dataset.act==="fav"){FAV=isFav(it.id)?FAV.filter(x=>x!==it.id):FAV.concat(it.id);saveFav();render();toast(isFav(it.id)?"관심 공고에 담았습니다.":"관심 공고에서 뺐습니다.");return;}
+    if(act.dataset.act==="share") copyText(buildShareText(it),"카톡 공유용 내용을 복사했습니다. 카톡에 붙여 넣으세요.");
+    if(act.dataset.act==="link" && it.link) copyText(it.link,"원문 링크를 복사했습니다.");
+    return;
+  }
+  if(e.target.closest("a")) return;
+  if(it.link) window.open(it.link,"_blank","noopener"); else toast("이 항목은 공식 원문 링크가 아직 없습니다.");
+}
+$("#cards").addEventListener("click",onCardClick);$("#favCards").addEventListener("click",onCardClick);
+["#q","#fOrg","#fKind","#fPeriod","#fSort"].forEach(s=>$(s).addEventListener("input",render));
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.page));
+});
+
+// ===== 데이터 불러오기 =====
+function fmtUpd(iso){
+  if(!iso)return null;
+  const d=new Date(iso);if(isNaN(d))return null;
+  return d.toLocaleString("ko-KR",{timeZone:"Asia/Seoul",year:"2-digit",month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})+" KST";
+}
+async function loadData(){
+  try{
+    const r=await fetch("data/notices.json?ts="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    META=await r.json();
+    DATA=(META.items||[]).slice();
+    LOADED=true;
+  }catch(e){
+    META=null;DATA=[];LOADED=false;
+  }
+  if(DEMO)DATA=DATA.concat(DEMO_ITEMS);
+  fillOrgs();render();renderStatus();renderSched();
+  return META;
+}
+function renderStatus(){
+  const u=META&&fmtUpd(META.updated_at);
+  $("#updated").textContent=u||(LOADED?"아직 수집 전":"불러오지 못함");
+  const st={};((META&&META.sources)||[]).forEach(x=>st[x.id]=x);
+  const L={ok:["ok","정상"],empty:["warn","확인 필요"],fail:["bad","실패"],disabled:["wait","연결 대기"],skipped:["wait","건너뜀"]};
+  document.querySelectorAll("[data-src]").forEach(el=>{
+    const x=st[el.dataset.src];
+    const [c,t]=x?(L[x.status]||["wait",x.status]):["wait","연결 대기"];
+    el.className=c;el.textContent=t;
+    el.title=x?(`${x.checked_at?fmtUpd(x.checked_at)+" · ":""}후보 ${x.count}건${x.note?" · "+x.note:""}`):"";
+  });
+  const act=Object.values(st).filter(x=>x.status!=="disabled");
+  $("#srcSum").textContent=META&&act.length?`자동 수집 중 ${act.length}곳 · 정상 ${act.filter(x=>x.status==="ok").length}곳`:"";
+  const rows=Object.values(st);
+  $("#srcLog").innerHTML=rows.length?rows.map(x=>{const [c,t]=L[x.status]||["wait",x.status];return `<tr><td>${esc(x.name)}</td><td><span class="${c}">${t}</span></td><td>${x.count}</td><td>${esc(fmtUpd(x.checked_at)||"-")}</td><td style="color:var(--sub)">${esc(x.note||"")}</td></tr>`}).join(""):'<tr><td colspan="5" style="color:var(--sub)">아직 수집 기록이 없습니다.</td></tr>';
+}
+
+// ===== 지금 갱신 =====
+const WF=`https://api.github.com/repos/${REPO}/actions/workflows/collect.yml/dispatches`;
+function getTok(){try{return localStorage.getItem("rnd_gh_token")||"";}catch(e){return "";}}
+$("#refreshBtn").onclick=async function(){
+  const b=this;
+  if(b.disabled)return;
+  // 1) 이미 새로 수집된 데이터가 있으면 먼저 화면에 반영
+  const before=META&&META.updated_at;
+  await loadData();
+  let tok=getTok();
+  if(!tok){
+    tok=(prompt("이 기기에서 처음 수집을 실행합니다.\n관리자에게 받은 GitHub 토큰을 붙여 넣어 주세요.\n(취소하면 지금 올라와 있는 최신 데이터만 불러옵니다.)")||"").trim();
+    if(!tok){toast(META&&META.updated_at&&META.updated_at!==before?"최신 데이터를 불러왔습니다.":"최신 데이터를 다시 불러왔습니다.");return;}
+    try{localStorage.setItem("rnd_gh_token",tok);}catch(e){}
+  }
+  b.disabled=true;b.classList.add("loading");
+  try{
+    const r=await fetch(WF,{method:"POST",headers:{"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify({ref:"main"})});
+    if(r.status===401||r.status===403||r.status===404){try{localStorage.removeItem("rnd_gh_token");}catch(e){}throw new Error("토큰이 올바르지 않거나 권한이 없습니다. 다시 눌러 새 토큰을 입력해 주세요.");}
+    if(!r.ok)throw new Error("수집 요청이 거절되었습니다 (HTTP "+r.status+")");
+    toast("수집을 시작했습니다. 보통 1~3분 걸립니다.");
+    const t0=Date.now();
+    while(Date.now()-t0<240000){
+      await new Promise(x=>setTimeout(x,10000));
+      const m=await loadData();
+      if(m&&m.updated_at&&m.updated_at!==before){toast("갱신 완료 — 최신 공고를 불러왔습니다.");return;}
+    }
+    toast("수집이 아직 끝나지 않았습니다. 잠시 뒤 다시 눌러 확인해 주세요.");
+  }catch(e){toast(e.message||"갱신에 실패했습니다.");}
+  finally{b.disabled=false;b.classList.remove("loading");}
+};
+
+// ===== 자동 수집 시각(표시 전용) / 다음 수집까지 =====
+function schedTimes(){return (META&&META.schedule_kst)||["08:00","12:00","18:00"];}
+function tickNext(){
+  const times=schedTimes();
+  // 한국 시각 기준으로 계산
+  const nowK=new Date(Date.now()+9*3600000);
+  const cur=nowK.getUTCHours()*60+nowK.getUTCMinutes();
+  const mins=times.map(t=>{const [h,m]=t.split(":").map(Number);return h*60+m;}).sort((a,b)=>a-b);
+  let nx=mins.find(m=>m>cur);if(nx===undefined)nx=mins[0]+1440;
+  const d=nx-cur;$("#next").textContent=`${Math.floor(d/60)}시간 ${d%60}분`;
+}
+function renderSched(){
+  const times=schedTimes();
+  $("#schedSum").textContent=`자동 수집 · 매일 ${times.join(" / ")} KST`;
+  $("#timeList").innerHTML=times.map(t=>`<span class="tm">${t}</span>`).join("");
+  tickNext();
+}
+setInterval(tickNext,30000);
+
+// ----- 수집 출처: 확장 후보 -----
+const EXT=[
+  {id:"koat",name:"한국농업기술진흥원(KOAT)",k:"혼합",v:"ok",first:true,l:"https://www.koat.or.kr",
+   d:"농업 기술사업화·현장 실증 지원 공고 (예: 농식품 AI 응용제품 신속상용화, 스마트팜 해외 실증지원 참여기업 모집)",
+   n:"확인: 농식품부 공고(제2026-192호)가 KOAT 누리집 게시를 명시했고, 실증지원 모집 공고도 확인됨. 농업용 로봇 실증 공고가 있는지는 확인하지 못함."},
+  {id:"keit",name:"한국산업기술기획평가원(KEIT)",k:"R&D 과제",v:"warn",first:true,l:"https://www.keit.re.kr",
+   d:"산업부 기계장비·로봇 기술개발 과제의 접수·평가 전문기관",
+   n:"확인: 과제기획공고(기술수요조사·공청회 등)가 itech.keit.re.kr에 게시된 사례가 있음(다른 조사 결과). 확인 필요: 2026년 공고문은 접수처로 srome.keit.re.kr을 안내하므로 연결 시 현재 주소를 확인."},
+  {id:"bizinfo",name:"기업마당",k:"실증·기업지원",v:"warn",first:true,l:"https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do",
+   d:"지자체·테크노파크 등의 기업 지원사업, 실증·인증, 참여기업 모집 공고",
+   n:"확인: 사업공고·행사정보·입주기업 모집공고 게시판이 있음. 다른 조사에서 공식 API 명세에 등록 시각(시·분·초) 항목이 있다고 확인했으나 이 작업에서는 직접 확인하지 못함."},
+  {id:"motir",name:"산업통상부",k:"R&D 과제",v:"ok",add:true,l:"https://www.motir.go.kr",
+   d:"농업 로봇 관련 공고 예: 시설농업로봇실증기반구축사업(공고 제2026-224호)",
+   n:"확인: 해당 공고가 산업통상부 누리집에 게시되어 있고 접수처는 IRIS. 농업 로봇 공고가 이 경로로도 잡혀 KEIT보다 먼저 볼 만함."},
+  {id:"kiria",name:"한국로봇산업진흥원(KIRIA)",k:"실증·기업지원",v:"none",l:"https://kiria.org",
+   d:"AI 로봇 현장실증, 규제혁신 실증 지원과제",
+   n:"제안 내용이며 아직 확인하지 못함. 농업 현장이 명시된 모집만 선별 필요."},
+  {id:"mss",name:"중소벤처기업부",k:"R&D 과제",v:"none",l:"https://www.mss.go.kr",
+   d:"중소기업 기술혁신개발사업 통합 시행계획과 세부 공고",
+   n:"제안 내용이며 아직 확인하지 못함. 기업 규모·신청 자격 확인 필요."},
+  {id:"ntis",name:"NTIS 국가R&D통합공고",k:"보조",v:"none",l:"https://www.ntis.go.kr",
+   d:"여러 부처 공고를 교차 확인하는 보조 출처",
+   n:"같은 공고는 1건으로 합치고, 신청 정보는 발행기관 원문을 기준으로 표시."},
+  {id:"kasa",name:"우주항공청",k:"R&D 과제",v:"none",l:"https://www.kasa.go.kr",
+   d:"위성영상·원격탐사 과제 중 공고·RFP에 농업 적용이 명시된 건만",
+   n:"제안 내용이며 아직 확인하지 못함. 농림위성·드론까지 추적할 때만 필요."},
+  {id:"sfk",name:"스마트팜코리아",k:"실증·기업지원",v:"none",l:"https://www.smartfarmkorea.net",
+   d:"스마트팜 실증단지 입주 공고",
+   n:"제안 내용이며 아직 확인하지 못함. 실증 장소가 필요할 때 후보."}
+];
+function renderExt(){
+  const VL={ok:"확인됨",warn:"일부 확인 필요",none:"확인 전"};
+  $("#extGrid").innerHTML=EXT.map(x=>`<div class="src">
+    <div class="row"><b>${esc(x.name)}</b><span class="vf vf-${x.v}">${VL[x.v]}</span></div>
+    <div class="tags" style="margin:6px 0 4px"><span class="tag kind ${x.k==="R&D 과제"?"rd":x.k==="실증·기업지원"?"biz":""}">${esc(x.k)}</span>${x.first?'<span class="tag stage">1차 후보</span>':""}${x.add?'<span class="tag demo">추가 제안</span>':""}</div>
+    <p>${esc(x.d)}</p>
+    <p class="vn">${esc(x.n)}</p>
+    <div class="row"><a href="${esc(x.l)}" target="_blank" rel="noopener">공식 사이트 ↗</a></div></div>`).join("");
+}
+renderExt();
+
+// ===== 시작 =====
+function fillOrgs(){const sel=$("#fOrg"),cur=sel.value;sel.length=1;[...new Set(DATA.map(i=>i.org))].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o);});sel.value=cur;}
+const t=new Date();$("#today").textContent=`${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,"0")}.${String(t.getDate()).padStart(2,"0")}`;
+loadData();
+</script>
+</body>
+</html>
