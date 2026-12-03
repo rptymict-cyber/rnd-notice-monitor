@@ -110,5 +110,12 @@ class Resilience(unittest.TestCase):
     def test_robots_unknown_fails_closed(self):
         client=Client();client.request=lambda *a,**k:SimpleNamespace(status_code=503,text='',is_redirect=False)
         with self.assertRaises(FetchError):client.get('https://www.ipet.re.kr/')
+    def test_data_gateway_missing_robots_scoped_to_documented_api(self):
+        client=Client()
+        client.request=lambda *a,**k:SimpleNamespace(status_code=400,text='<errMsg>NO_OPENAPI_SERVICE_ERROR</errMsg>',is_redirect=False)
+        self.assertGreaterEqual(client.policy('https://apis.data.go.kr/1721000/msitannouncementinfo/businessAnnouncMentList'),2)
+        with self.assertRaises(FetchError):client.policy('https://apis.data.go.kr/other/path')
+        other=Client();other.request=client.request
+        with self.assertRaises(FetchError):other.policy('https://www.ipet.re.kr/')
 
 if __name__=='__main__':unittest.main()

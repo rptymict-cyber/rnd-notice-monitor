@@ -50,6 +50,13 @@ class Client:
             if r.status_code == 200 and ('<html' not in r.text[:500].lower()):
                 rp.parse(r.text.splitlines())
                 note = '규칙 확인'
+            elif (r.status_code == 400 and p.hostname == 'apis.data.go.kr'
+                  and 'NO_OPENAPI_SERVICE_ERROR' in r.text):
+                # This gateway routes /robots.txt as an unknown API, rather than
+                # publishing a robots resource (RFC9309 section2.3.1.3, 4xx).
+                # Scope access to the documented, user-approved API only.
+                rp.parse(['User-agent: *', 'Allow: /1721000/msitannouncementinfo/', 'Disallow: /'])
+                note = '공식 API 게이트웨이 robots 미제공(HTTP400·서비스 없음)'
             elif r.status_code in (404, 410):
                 rp.parse(['User-agent: *', 'Allow: /'])
                 note = '규칙 파일 없음'
