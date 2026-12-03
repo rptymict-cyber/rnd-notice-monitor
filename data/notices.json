@@ -327,7 +327,10 @@
       "first_seen_at": "2026-12-03T15:03:40+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-f952d344bbef643a",
@@ -358,7 +361,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-0527d6dcfb36a8fb",
@@ -389,7 +395,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-3d2db8f74ed7e51e",
@@ -418,7 +427,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-eb0ee546ff9bd671",
@@ -447,7 +459,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": "check",
+      "relevance_score": 0
     },
     {
       "id": "n-6e68b341003a3281",
@@ -476,7 +491,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-270e71f5845daec3",
@@ -507,7 +525,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-f2019dbdb1edf9dd",
@@ -536,7 +559,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-3b1c5641f1c56a78",
@@ -565,7 +593,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-329c69f6bc0a3a89",
@@ -594,7 +625,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-7fec1fa697045799",
@@ -623,7 +657,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-c2e18997d09c50df",
@@ -654,7 +691,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-98aebc8ab2ad1da1",
@@ -683,7 +725,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 2
     },
     {
       "id": "n-7c9f826ae5e0b95d",
@@ -712,7 +759,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-767931cdf71d0308",
@@ -741,7 +791,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-96cf80a5e83f0022",
@@ -772,7 +825,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-935de66ab04c7c17",
@@ -801,7 +859,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-d8e4e9e3990285d5",
@@ -832,7 +893,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-2764baa05ee75359",
@@ -863,7 +927,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-745b7693e029dda1",
@@ -894,7 +961,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-77e513265a98b68d",
@@ -923,7 +993,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": "check",
+      "relevance_score": 2
     },
     {
       "id": "n-e210fdb482869428",
@@ -952,7 +1027,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-e8904cbf10d65b0e",
@@ -981,7 +1059,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-c37c4d17b0c962d3",
@@ -1010,7 +1091,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-ed13ca7cb3383eb3",
@@ -1039,7 +1123,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "농업 연관기술"
+      ],
+      "relevant": true,
+      "relevance_score": 12
     },
     {
       "id": "n-762f3bd894d01df4",
@@ -1070,7 +1159,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-c435bc9145d150c1",
@@ -1099,7 +1191,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-e2796723d13a58cf",
@@ -1128,7 +1223,13 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "농업로봇",
+        "연관기술"
+      ],
+      "relevant": true,
+      "relevance_score": 12
     },
     {
       "id": "n-1dcc9d498a4220e1",
@@ -1159,7 +1260,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-9194a78cd70c423d",
@@ -1188,7 +1292,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-13cb2fbd07c7ec3f",
@@ -1217,7 +1324,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-4c8fa7bdfc4822b5",
@@ -1246,7 +1356,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-fbcb9acf54ab4b95",
@@ -1275,7 +1388,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-4290695c8675bcb6",
@@ -1304,7 +1422,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-0c37bb6cb5b289d5",
@@ -1333,7 +1456,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-1402d5dc9456d3af",
@@ -1362,7 +1488,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-a32eb3eef4fd9171",
@@ -1391,7 +1520,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-92193958b863413d",
@@ -1420,7 +1554,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-85c0c06ef83e7868",
@@ -1449,7 +1586,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-9a5dd4714f22578e",
@@ -1478,7 +1618,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-087ed553d6f5a30e",
@@ -1507,7 +1650,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-27c92380cd1d1a30",
@@ -1536,7 +1682,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": "check",
+      "relevance_score": 2
     },
     {
       "id": "n-9d7b5be03719c4a1",
@@ -1565,7 +1716,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": true,
+      "relevance_score": 8
     },
     {
       "id": "n-c748415e77e9a0c3",
@@ -1594,7 +1750,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-3b5f336eeff8f102",
@@ -1623,7 +1784,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-66e36250ed526644",
@@ -1652,7 +1816,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-468d0813aaeb1de4",
@@ -1681,7 +1848,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-bb1a51a2f8cf0823",
@@ -1710,7 +1880,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-9bd88d60f0d22273",
@@ -1739,7 +1912,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-b2093330f6bdb1f4",
@@ -1768,7 +1944,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-9be3576a0cb84edc",
@@ -1797,7 +1976,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-643e037af0a25798",
@@ -1826,7 +2008,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-90d14b0f8cdddfc5",
@@ -1855,7 +2040,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-189faf6d12a9f25c",
@@ -1884,7 +2072,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-805cac6639a8c794",
@@ -1913,7 +2104,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-16ef3b0bb9a449ba",
@@ -1942,7 +2136,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T15:33:54+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-e8b8260dacda4ccf",
@@ -1971,7 +2168,12 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T12:03:57+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "연관기술"
+      ],
+      "relevant": false,
+      "relevance_score": 6
     },
     {
       "id": "n-81c7944074d54aa8",
@@ -2000,7 +2202,10 @@
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-03T12:03:57+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-862e8035a53780c4",
@@ -2029,7 +2234,10 @@
       "first_seen_at": "2026-12-03T11:50:10+09:00",
       "last_seen_at": "2026-12-03T15:34:00+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-6fb4e2451beceece",
@@ -2058,7 +2266,10 @@
       "first_seen_at": "2026-12-03T11:50:10+09:00",
       "last_seen_at": "2026-12-03T15:34:00+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-544a2d0d9c684df6",
@@ -2087,7 +2298,10 @@
       "first_seen_at": "2026-12-03T11:50:10+09:00",
       "last_seen_at": "2026-12-03T15:34:00+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-05f067da3f2be617",
@@ -2116,7 +2330,10 @@
       "first_seen_at": "2026-12-03T11:50:10+09:00",
       "last_seen_at": "2026-12-03T15:34:00+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-eda17b14a521b69a",
@@ -2145,7 +2362,10 @@
       "first_seen_at": "2026-12-03T11:50:10+09:00",
       "last_seen_at": "2026-12-03T15:34:00+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-b6f24847e959f06a",
@@ -2174,7 +2394,10 @@
       "first_seen_at": "2026-12-03T11:50:10+09:00",
       "last_seen_at": "2026-12-03T15:34:00+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-e0cebe151007010d",
@@ -2203,7 +2426,10 @@
       "first_seen_at": "2026-12-03T11:50:10+09:00",
       "last_seen_at": "2026-12-03T15:34:00+09:00",
       "manual": false,
-      "excerpt_verified": true
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-815f3815aef4b1a4",
@@ -2234,7 +2460,12 @@
       "manual": false,
       "excerpt_verified": true,
       "detail_note": "본문 영역 파싱 확인 필요",
-      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님"
+      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
+      "matched_keywords": [
+        "농기계"
+      ],
+      "relevant": true,
+      "relevance_score": 4
     },
     {
       "id": "n-b19b3dec94704524",
@@ -2267,7 +2498,10 @@
       "manual": false,
       "excerpt_verified": true,
       "detail_note": "본문 영역 파싱 확인 필요",
-      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님"
+      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-78e821dc87b5cb32",
@@ -2297,7 +2531,10 @@
       "last_seen_at": "2026-12-03T15:33:09+09:00",
       "manual": false,
       "excerpt_verified": true,
-      "detail_note": "본문 영역 파싱 확인 필요"
+      "detail_note": "본문 영역 파싱 확인 필요",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-8d83cf6d76b6de11",
@@ -2329,7 +2566,10 @@
       "last_seen_at": "2026-12-03T15:33:00+09:00",
       "manual": false,
       "excerpt_verified": true,
-      "detail_note": "본문 영역 파싱 확인 필요"
+      "detail_note": "본문 영역 파싱 확인 필요",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-9b621af63b6dbe63",
@@ -2361,7 +2601,10 @@
       "last_seen_at": "2026-12-03T15:32:51+09:00",
       "manual": false,
       "excerpt_verified": true,
-      "detail_note": "본문 영역 파싱 확인 필요"
+      "detail_note": "본문 영역 파싱 확인 필요",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-c3a139d08b",
@@ -2392,7 +2635,10 @@
       "summary": "",
       "notice_number": null,
       "post_id": "www.koat.or.kr/board/notice/16628/view",
-      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님"
+      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-44470a83f8",
@@ -2423,7 +2669,12 @@
       "summary": "",
       "notice_number": null,
       "post_id": "www.koat.or.kr/board/notice/16608/view",
-      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님"
+      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
+      "matched_keywords": [
+        "농기계"
+      ],
+      "relevant": true,
+      "relevance_score": 4
     },
     {
       "id": "n-10821517b8",
@@ -2454,7 +2705,12 @@
       "summary": "",
       "notice_number": null,
       "post_id": "www.koat.or.kr/board/notice/16605/view",
-      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님"
+      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
+      "matched_keywords": [
+        "농기계"
+      ],
+      "relevant": true,
+      "relevance_score": 4
     },
     {
       "id": "n-1cbfd6f468",
@@ -2485,7 +2741,10 @@
       "summary": "",
       "notice_number": null,
       "post_id": "www.koat.or.kr/board/notice/16601/view",
-      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님"
+      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-5c0b2f4389",
@@ -2515,7 +2774,10 @@
       "detail_checked": true,
       "notice_number": null,
       "post_id": "www.koat.or.kr/board/business/16583/view",
-      "summary": ""
+      "summary": "",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-603988a92c",
@@ -2547,7 +2809,10 @@
       "post_id": "www.rda.go.kr/board/board.do:dataNo=100000814213",
       "source_id": "rda",
       "excerpt_verified": true,
-      "detail_note": "본문 영역 파싱 확인 필요"
+      "detail_note": "본문 영역 파싱 확인 필요",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "n-9b252bf2df",
@@ -2578,7 +2843,10 @@
       "summary": "",
       "notice_number": null,
       "post_id": "www.mafra.go.kr/bbs/home/791/582457/artclView",
-      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님"
+      "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
+      "matched_keywords": [],
+      "relevant": false,
+      "relevance_score": 0
     },
     {
       "id": "r1",
@@ -2609,7 +2877,10 @@
       "start": null,
       "notice_number": null,
       "post_id": null,
-      "excluded_reason": "공식 기관 원문 링크 미확보: 뉴스 등 원본 기록 보존, 게시 보류"
+      "excluded_reason": "공식 기관 원문 링크 미확보: 뉴스 등 원본 기록 보존, 게시 보류",
+      "matched_keywords": [],
+      "relevant": true,
+      "relevance_score": 0
     },
     {
       "id": "r2",
@@ -2643,7 +2914,10 @@
       "start": null,
       "notice_number": null,
       "post_id": null,
-      "excluded_reason": "공식 기관 원문 링크 미확보: 뉴스 등 원본 기록 보존, 게시 보류"
+      "excluded_reason": "공식 기관 원문 링크 미확보: 뉴스 등 원본 기록 보존, 게시 보류",
+      "matched_keywords": [],
+      "relevant": true,
+      "relevance_score": 0
     },
     {
       "id": "r3",
@@ -2676,7 +2950,13 @@
       "start": null,
       "excluded_reason": "공식 원문 링크 미확보: 원본 기록 보존, 게시 보류",
       "notice_number": null,
-      "post_id": null
+      "post_id": null,
+      "matched_keywords": [
+        "농업로봇",
+        "연관기술"
+      ],
+      "relevant": true,
+      "relevance_score": 8
     },
     {
       "id": "r4",
@@ -2708,7 +2988,12 @@
       "kind": "R&D 과제",
       "excluded_reason": "공식 원문 링크 미확보: 원본 기록 보존, 게시 보류",
       "notice_number": null,
-      "post_id": null
+      "post_id": null,
+      "matched_keywords": [
+        "농업 연관기술"
+      ],
+      "relevant": true,
+      "relevance_score": 4
     },
     {
       "id": "r5",
@@ -2745,7 +3030,10 @@
       "dedupe_key": "mafra:2026-567",
       "notice_number": null,
       "post_id": "www.mafra.go.kr/bbs/home/792/582177/artclView",
-      "note": "일정 확인 필요"
+      "note": "일정 확인 필요",
+      "matched_keywords": [],
+      "relevant": true,
+      "relevance_score": 0
     }
   ],
   "last_attempt_at": "2026-12-03T15:34:00+09:00",

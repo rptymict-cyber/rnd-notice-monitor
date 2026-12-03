@@ -287,6 +287,7 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
       <div class="chiprow"><span class="rowlab">유형</span><div class="chips" id="chips"></div></div>
       <div class="chipdesc" id="chipdesc" hidden></div>
       <div class="bar"><span id="count" class="cnt"></span><button type="button" id="reset" class="reset" hidden>필터 초기화</button>
+        <label><input type="checkbox" id="fieldOnly" checked> 우리 분야만 보기</label><span id="fieldHidden" class="note"></span><button type="button" id="showAllFields" class="reset">전체 공고 보기</button>
         <span class="dds"><select id="fOrg"><option value="">전체 기관</option></select><select id="fKind"><option value="">전체 분류</option><option>R&amp;D 과제</option><option>실증·기업지원</option></select><select id="fPeriod" title="오늘부터 거꾸로 며칠 안에 마감·종료된 항목까지 보여줄지 정합니다. 접수 중·마감 임박·예정 항목은 이 설정과 상관없이 항상 보입니다.">
           <option value="none">지난 항목 안 보기</option>
           <option value="7">지난 항목 7일</option>
@@ -431,7 +432,15 @@ function dline(i){
 }
 
 // ===== 필터 =====
+let fieldOnly=true;
+try{fieldOnly=localStorage.getItem("rnd_field_only")!=="false";}catch(e){}
+$("#fieldOnly").checked=fieldOnly;
+function fieldVisible(i){return !!i.manual||i.relevant===true||i.relevant==="check"||!!i.demo;}
+function setFieldOnly(value){fieldOnly=value;$("#fieldOnly").checked=value;try{localStorage.setItem("rnd_field_only",String(value));}catch(e){}render();}
+$("#fieldOnly").onchange=e=>setFieldOnly(e.target.checked);
+$("#showAllFields").onclick=()=>setFieldOnly(false);
 function pass(i,o={}){
+  if(fieldOnly&&!fieldVisible(i))return false;
   const g=o.g||kpi;
   if(!o.ignoreStage && chip){
     const grp=CHIPS.find(c=>c.n===chip);
@@ -509,7 +518,7 @@ function cardHTML(i){
         <div class="cact"><button class="ibtn kk" data-act="share" title="카톡 공유용 내용을 복사합니다">💬 카톡 공유</button><button class="ibtn" data-act="link" title="${has?"원문 링크를 복사합니다":"원문 링크가 없어 복사할 수 없습니다"}" ${has?"":"disabled"}>🔗 링크 복사</button></div></div>
       <h3 class="ctitle">${hl(i.title)}</h3>
       ${excerpt(i)?`<div class="cexc">${hl(excerpt(i))}</div>`:""}
-      <div class="ctags">${tags}</div>
+      <div class="ctags">${tags}${(i.matched_keywords||[]).slice(0,4).map(k=>`<span class="tag">#${esc(k)}</span>`).join("")}${i.relevant==="check"?'<span class="tag flag">분야 확인 필요</span>':""}</div>
       <div class="cmeta"><div class="crow"><span class="k">기관</span><span class="v">${hl(i.org)}</span></div>${periodRows(i)}</div>
     </article>`;
   }
@@ -529,6 +538,7 @@ function render(){
   $("#reset").hidden=!($("#q").value||chip||$("#fOrg").value||$("#fKind").value||kpi!=="all");
   const list=sorted(DATA.filter(i=>pass(i)));
   $("#count").textContent=`${list.length}건`;
+  $("#fieldHidden").textContent=`${fieldOnly?"숨겨진 공고":"분야 외 공고"} ${DATA.filter(i=>!fieldVisible(i)).length}건 ·`;
   if(!list.length){ $("#cards").innerHTML=`<div class="empty" style="grid-column:1/-1">${LOADED?"조건에 맞는 항목이 없습니다.":"데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."}</div>`; return; }
   $("#cards").innerHTML=list.map(cardHTML).join("");
 }

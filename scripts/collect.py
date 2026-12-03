@@ -8,6 +8,7 @@ from pathlib import Path
 from domain import now_iso,make_item,merge,body_text,safe_excerpt,number_of,post_id,canonical,classify
 from net import Client,FetchError
 from sources import ADAPTERS
+from relevance import annotate
 ROOT=Path(__file__).resolve().parent.parent
 DATA_FILE=ROOT/'data'/'notices.json'
 SCHEDULE_KST=['08:07','12:07','18:07']
@@ -98,6 +99,7 @@ def run(db,client=None,adapters=ADAPTERS,excerpt_max=None):
     db['sources']=statuses;db['last_attempt_at']=now_iso();db['schedule_kst']=SCHEDULE_KST;db['excerpt_max']=limit
     if any(s['status']=='ok' for s in statuses):db['updated_at']=now_iso()
     db['items'].sort(key=lambda x:x.get('first_seen_at') or '',reverse=True)
+    annotate(db['items'])
     validate(db)
     check_no_secrets(db)
     return db

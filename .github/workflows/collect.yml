@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html', 'scripts/**', 'tests/**', 'requirements.txt', '.github/workflows/**', 'data/**']
+    paths: ['index.html', 'scripts/**', 'config/**', 'tests/**', 'requirements.txt', '.github/workflows/**', 'data/**']
 
 permissions:
   contents: read

@@ -30,3 +30,18 @@ test('public page has no credential entry or dispatch path',()=>{
   assert.match(html,/<meta name="robots" content="noindex, nofollow">/);
   assert.match(html,/26\*3600000/);
 });
+
+test('field scope defaults on, preserves manual/check, and all view restores hidden fields',()=>{
+  const nodes={};const storage={};
+  const context=vm.createContext({$:s=>nodes[s]||(nodes[s]={}),localStorage:{getItem:k=>storage[k]??null,setItem:(k,v)=>storage[k]=v},render:()=>{}});
+  vm.runInContext(html.slice(html.indexOf('let fieldOnly=true;'),html.indexOf('function pass(')),context);
+  context.item={relevant:false};
+  assert.equal(vm.runInContext('fieldOnly',context),true);
+  for(const item of [{relevant:true},{relevant:'check'},{manual:true,relevant:false}]){
+    context.item=item;assert.equal(vm.runInContext('fieldVisible(item)',context),true);
+  }
+  context.item={relevant:false};assert.equal(vm.runInContext('fieldVisible(item)',context),false);
+  vm.runInContext('setFieldOnly(false)',context);
+  assert.equal(storage.rnd_field_only,'false');
+  assert.doesNotMatch(html.match(/\$\("#reset"\)\.onclick=.*;/)[0],/fieldOnly|setFieldOnly/);
+});
