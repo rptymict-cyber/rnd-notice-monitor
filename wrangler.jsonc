@@ -1,0 +1,10 @@
+{
+  "name": "rndnoticemonitor",
+  "pages_build_output_dir": "./_site",
+  "compatibility_date": "2026-12-03",
+  "d1_databases": [{
+    "binding": "FEEDBACK_DB",
+    "database_name": "rnd-notice-feedback",
+    "database_id": "4c16c52c-7c19-45d9-8e69-173dcf051971"
+  }]
+}

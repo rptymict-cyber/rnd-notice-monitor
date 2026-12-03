@@ -250,6 +250,23 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
 .filter-option{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;padding:10px;border:0;border-radius:7px;background:#fff;color:var(--text);font:inherit;font-size:13px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .filter-option:hover,.filter-option:focus{background:#f0f5ff}
 .filter-option[aria-selected=true]{color:var(--blue);background:#eaf1ff;font-weight:700}
+.feedback-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.feedback-form label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:650}
+.feedback-form input,.feedback-form select,.feedback-form textarea{box-sizing:border-box;min-width:0;width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid #cbd6e8;border-radius:10px;background:#f8faff;color:var(--text)}
+.feedback-form textarea{resize:vertical;min-height:130px}
+.feedback-form .wide{grid-column:1/-1}
+.feedback-form .consent{flex-direction:row;align-items:flex-start;font-weight:400}
+.feedback-form .consent input{width:18px;height:18px;flex:none;accent-color:var(--blue)}
+.feedback-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.feedback-primary{font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.feedback-primary:disabled{opacity:.6;cursor:wait}
+.feedback-list{display:grid;gap:14px;margin-top:18px}
+.feedback-item{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;overflow-wrap:anywhere}
+.feedback-item h3{margin:10px 0;font-size:18px}
+.feedback-item .body{white-space:pre-wrap;line-height:1.7;margin:12px 0}
+.feedback-item .meta{font-size:13px;color:var(--sub)}
+.feedback-message{color:var(--sub);font-size:14px;white-space:pre-line}
+@media(max-width:600px){.feedback-form{grid-template-columns:1fr}.feedback-form .wide{grid-column:auto}.nav{flex-wrap:wrap}.feedback-item{padding:15px}}
 @media(max-width:860px){.dds.enhanced{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-control[data-filter=fKeyword]{grid-column:1/-1;grid-row:1}}
 @media(max-width:860px){
   .chiprow{flex-direction:column;align-items:flex-start;gap:6px}
@@ -278,6 +295,7 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
     <button class="on" data-page="dash">▤ 공고 대시보드</button>
     <button data-page="fav">♥ 관심 공고 <span class="fcnt" id="favCnt"></span></button>
     <button data-page="src">◎ 수집 출처</button>
+    <button data-page="feedback">✎ 의견·키워드 제안</button>
   </nav>
   <div class="side-foot">TYMICT 연구개발기획팀<br>오늘 <span id="today"></span> 기준</div>
 </aside>
@@ -335,6 +353,26 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <!-- 수집 출처 -->
+  <section class="page" id="p-feedback">
+    <div class="panel">
+      <h2>의견·키워드 제안</h2>
+      <p class="hint">보고 싶은 공고 분야나 개선 의견을 남겨 주세요. 등록한 글은 서버에 저장되어 다른 기기에서도 함께 볼 수 있습니다.</p>
+      <p class="note">공개 게시판입니다. 회사 내부 전략·비공개 과제·연락처·인증키는 적지 마세요. 제안이 등록되어도 공고 키워드가 자동으로 변경되지는 않습니다.</p>
+      <form id="feedbackForm" class="feedback-form">
+        <label>제안 종류<select name="category"><option>관심 키워드</option><option>관심 분야</option><option>기능 개선</option><option>오류 제보</option></select></label>
+        <label>닉네임 (선택)<input name="nickname" maxlength="30" autocomplete="off" placeholder="비워 두면 익명"></label>
+        <label class="wide">제목<input name="title" maxlength="100" required placeholder="예: 농업용 드론 공고도 보고 싶어요"></label>
+        <label class="wide">관심 키워드 (선택)<input name="keywords" maxlength="100" placeholder="예: 농업용 드론, 정밀방제"></label>
+        <label class="wide">내용<textarea name="body" maxlength="1500" required placeholder="관심 분야나 개선할 점을 적어 주세요. (최대 1,500자)"></textarea></label>
+        <label class="wide consent"><input name="consent" type="checkbox" required>작성 내용과 닉네임이 다른 방문자에게 공개되는 것을 확인했습니다.</label>
+        <div class="wide feedback-actions"><button type="submit" class="feedback-primary" id="feedbackSubmit">의견 등록</button><span id="feedbackSubmitMessage" class="feedback-message" role="status" aria-live="polite"></span></div>
+      </form>
+      <div class="feedback-actions"><h3 style="margin:0">함께 보는 의견</h3><button type="button" class="reset" id="feedbackRefresh">목록 새로고침</button></div>
+      <p id="feedbackListMessage" class="feedback-message" role="status" aria-live="polite"></p>
+      <div id="feedbackList" class="feedback-list"></div>
+      <button type="button" class="reset" id="feedbackMore" hidden style="margin:16px 0">이전 의견 더 보기</button>
+    </div>
+  </section>
   <section class="page" id="p-fav">
     <div class="panel">
       <h2>관심 공고</h2>
@@ -618,7 +656,56 @@ $("#cards").addEventListener("click",onCardClick);$("#favCards").addEventListene
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.page));
+  if(b.dataset.page==="feedback")loadFeedback();
 });
+
+// Public shared board: persistence comes from the server, never localStorage.
+const FEEDBACK_API=location.hostname==='rptymict-cyber.github.io'?'https://rndnoticemonitor.pages.dev/api/feedback':'/api/feedback';
+let feedbackNext=null,feedbackLoading=false,feedbackRetry=null;
+async function feedbackRequest(url,options={}){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch(url,{...options,cache:'no-store',signal:controller.signal});
+    let data;try{data=await response.json();}catch{throw new Error('게시판 연결을 준비 중입니다. 잠시 후 다시 시도해 주세요.');}
+    if(!response.ok)throw new Error(data.error||'서버 연결을 확인해 주세요.');
+    return data;
+  }finally{clearTimeout(timer);}
+}
+function feedbackHTML(item){
+  return `<article class="feedback-item" data-feedback-id="${esc(item.id)}"><div class="cbadges"><span class="tag">${esc(item.category)}</span> <span class="tag stage">${esc(item.status)}</span></div><h3>${esc(item.title)}</h3>${item.keywords?`<div class="note">관심 키워드: ${esc(item.keywords)}</div>`:''}<p class="body">${esc(item.body)}</p><div class="meta">${esc(item.nickname)} · ${esc(fmtUpd(item.created_at)||'')}</div></article>`;
+}
+async function loadFeedback(append=false){
+  if(feedbackLoading)return;
+  feedbackLoading=true;$('#feedbackRefresh').disabled=true;$('#feedbackMore').disabled=true;
+  $('#feedbackListMessage').textContent='의견을 불러오는 중입니다.';
+  try{
+    const result=await feedbackRequest(FEEDBACK_API+(append&&feedbackNext?'?before='+encodeURIComponent(feedbackNext):''));
+    if(!Array.isArray(result.items))throw new Error('목록 응답을 확인할 수 없습니다.');
+    if(!append)$('#feedbackList').innerHTML='';
+    const known=new Set([...$('#feedbackList').querySelectorAll('[data-feedback-id]')].map(e=>e.dataset.feedbackId));
+    $('#feedbackList').insertAdjacentHTML('beforeend',result.items.filter(i=>!known.has(i.id)).map(feedbackHTML).join(''));
+    feedbackNext=result.next;$('#feedbackMore').hidden=!feedbackNext;
+    $('#feedbackListMessage').textContent=$('#feedbackList').children.length?'':'아직 등록된 의견이 없습니다. 첫 제안을 남겨 주세요.';
+  }catch(e){$('#feedbackListMessage').textContent=e.name==='AbortError'?'연결이 지연되고 있습니다. 목록 새로고침을 눌러 주세요.':e.message;}
+  finally{feedbackLoading=false;$('#feedbackRefresh').disabled=false;$('#feedbackMore').disabled=false;}
+}
+$('#feedbackRefresh').onclick=()=>loadFeedback();
+$('#feedbackMore').onclick=()=>loadFeedback(true);
+$('#feedbackForm').onsubmit=async e=>{
+  e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;
+  const values=Object.fromEntries(new FormData(form));delete values.consent;
+  const signature=JSON.stringify(values);
+  if(!feedbackRetry||feedbackRetry.signature!==signature)feedbackRetry={signature,id:crypto.randomUUID()};
+  $('#feedbackSubmit').disabled=true;$('#feedbackSubmitMessage').textContent='서버에 저장하는 중입니다.';
+  try{
+    const result=await feedbackRequest(FEEDBACK_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,id:feedbackRetry.id})});
+    if(!result.item?.id)throw new Error('저장 결과를 확인하지 못했습니다. 다시 시도해 주세요.');
+    form.reset();feedbackRetry=null;$('#feedbackSubmitMessage').textContent='등록했습니다. 다른 기기에서도 이 의견을 볼 수 있습니다.';
+    if(!$('#feedbackList').querySelector(`[data-feedback-id="${result.item.id}"]`))$('#feedbackList').insertAdjacentHTML('afterbegin',feedbackHTML(result.item));
+    await loadFeedback();
+  }catch(err){$('#feedbackSubmitMessage').textContent=err.name==='AbortError'?'저장 결과를 확인하지 못했습니다. 작성 내용은 유지되니 다시 등록해 주세요.':err.message;}
+  finally{$('#feedbackSubmit').disabled=false;}
+};
 
 // ===== 데이터 불러오기 =====
 function fmtUpd(iso){
