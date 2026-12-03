@@ -238,6 +238,21 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
 .dds select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:860px){.dds{grid-template-columns:repeat(2,minmax(0,1fr))}.dds select{min-width:0}.dds #fKeyword{grid-column:1/-1;grid-row:1}}
 .sortlab{font-size:13px;margin-left:6px}
+.dds.enhanced{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:12px}
+.dds.enhanced .sortlab{display:none}
+.filter-control{position:relative;min-width:0}
+.filter-label{display:block;margin:0 0 6px 2px;font-size:12px;font-weight:700;color:var(--sub)}
+.filter-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd6e8;border-radius:11px;background:#fff;color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer;box-shadow:0 1px 2px #152c5710}
+.filter-trigger .value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filter-trigger .chevron{color:#7083a5;font-size:12px;transition:transform .15s}
+.filter-trigger:hover,.filter-trigger[aria-expanded=true]{border-color:var(--blue);background:#f6f9ff}
+.filter-trigger[aria-expanded=true] .chevron{transform:rotate(180deg)}
+.filter-trigger:focus-visible,.filter-option:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.filter-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;max-height:min(240px,40vh);overflow-y:auto;overscroll-behavior:contain;padding:5px;background:#fff;border:1px solid #d5def0;border-radius:12px;box-shadow:0 10px 28px #152c5726}
+.filter-option{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;padding:10px;border:0;border-radius:7px;background:#fff;color:var(--text);font:inherit;font-size:13px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.filter-option:hover,.filter-option:focus{background:#f0f5ff}
+.filter-option[aria-selected=true]{color:var(--blue);background:#eaf1ff;font-weight:700}
+@media(max-width:860px){.dds.enhanced{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-control[data-filter=fKeyword]{grid-column:1/-1;grid-row:1}}
 @media(max-width:860px){
   .chiprow{flex-direction:column;align-items:flex-start;gap:6px}
   .chiprow .chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:6px;-webkit-overflow-scrolling:touch}
@@ -546,6 +561,7 @@ function renderFav(){
   $("#favCards").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty" style="grid-column:1/-1">아직 담은 공고가 없습니다.<br>목록 카드 오른쪽 위의 ♡를 눌러 보세요.</div>';
 }
 function render(){
+  syncDropdowns();
   renderFav();
   renderKpis(); renderChips();
   $("#qClear").hidden=!$("#q").value;
@@ -717,6 +733,43 @@ function renderExt(){
     <div class="row"><a href="${esc(x.l)}" target="_blank" rel="noopener">공식 사이트 ↗</a></div></div>`).join("");
 }
 renderExt();
+
+// Keep native selects as the filter data model, with consistent downward menus.
+const FILTER_LABELS={fOrg:"기관",fKind:"분류",fPeriod:"기간",fKeyword:"키워드",fSort:"정렬"};
+function closeDropdowns(){document.querySelectorAll('.filter-trigger').forEach(b=>b.setAttribute('aria-expanded','false'));document.querySelectorAll('.filter-menu').forEach(m=>m.hidden=true);}
+function syncDropdowns(){
+  Object.keys(FILTER_LABELS).forEach(id=>{
+    const select=document.getElementById(id),wrap=select.closest('.filter-control');if(!wrap)return;
+    wrap.querySelector('.value').textContent=select.selectedOptions[0]?.textContent||"";
+    wrap.querySelector('.filter-menu').innerHTML=Array.from(select.options,(o,n)=>`<button type="button" role="option" class="filter-option" data-index="${n}" aria-selected="${o.selected}"><span>${esc(o.textContent)}</span><span aria-hidden="true">${o.selected?'✓':''}</span></button>`).join('');
+  });
+}
+function initDropdowns(){
+  document.querySelector('.dds').classList.add('enhanced');
+  Object.entries(FILTER_LABELS).forEach(([id,label])=>{
+    const select=document.getElementById(id),wrap=document.createElement('div');wrap.className='filter-control';wrap.dataset.filter=id;
+    select.before(wrap);wrap.append(select);select.hidden=true;
+    const labelId=id+'Label',menuId=id+'Menu';
+    wrap.insertAdjacentHTML('beforeend',`<span class="filter-label" id="${labelId}">${label}</span><button type="button" class="filter-trigger" aria-labelledby="${labelId} ${id}Value" aria-haspopup="listbox" aria-expanded="false" aria-controls="${menuId}"><span class="value" id="${id}Value"></span><span class="chevron" aria-hidden="true">⌄</span></button><div class="filter-menu" id="${menuId}" role="listbox" aria-labelledby="${labelId}" hidden></div>`);
+    const trigger=wrap.querySelector('.filter-trigger'),menu=wrap.querySelector('.filter-menu');
+    function openMenu(){closeDropdowns();menu.hidden=false;trigger.setAttribute('aria-expanded','true');(menu.querySelector('[aria-selected=true]')||menu.querySelector('button'))?.focus({preventScroll:true});}
+    trigger.onclick=()=>{if(menu.hidden)openMenu();else closeDropdowns();};
+    trigger.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();openMenu();}};
+    menu.onclick=e=>{const option=e.target.closest('[data-index]');if(!option)return;select.selectedIndex=Number(option.dataset.index);select.dispatchEvent(new Event('input',{bubbles:true}));closeDropdowns();trigger.focus({preventScroll:true});};
+    wrap.onkeydown=e=>{
+      if(e.key==='Escape'){closeDropdowns();trigger.focus({preventScroll:true});e.preventDefault();}
+      if(e.key==='Tab')closeDropdowns();
+      if(!menu.hidden&&e.target.matches('.filter-option')&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+        e.preventDefault();const options=[...menu.querySelectorAll('button')],n=options.indexOf(e.target);
+        options[e.key==='Home'?0:e.key==='End'?options.length-1:(n+(e.key==='ArrowDown'?1:-1)+options.length)%options.length].focus();
+      }
+    };
+    wrap.addEventListener('focusout',e=>{if(!wrap.contains(e.relatedTarget)){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}});
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.filter-control'))closeDropdowns();});
+  syncDropdowns();
+}
+initDropdowns();
 
 // ===== 시작 =====
 function fillOrgs(){const sel=$("#fOrg"),cur=sel.value;sel.length=1;[...new Set(DATA.map(i=>i.org))].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o);});sel.value=cur;}
