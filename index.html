@@ -68,7 +68,7 @@ h1{font-size:38px;line-height:1.15;margin:6px 0 8px;font-weight:800;letter-spaci
 .chip{font:inherit;font-size:14px;border:0;background:var(--gray-bg);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
 .chipdesc{font-size:13.5px;color:var(--sub);margin:-2px 2px 10px}
 .chipdesc b{color:var(--text)}
-.chip.zero{opacity:.55}
+.chip.zero{opacity:1}
 .chip.on{background:var(--blue-bg);color:var(--blue);font-weight:700}
 .chip i{font-style:normal;color:var(--sub);font-size:12px;margin-left:3px}
 .bar{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--sub);padding:6px 2px 10px;gap:10px;flex-wrap:wrap}
@@ -222,7 +222,9 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
 .chip.on{background:var(--blue) !important;border-color:var(--blue) !important;color:#fff !important;font-weight:800}
 .chip.on::before{content:"✓ "}
 .chip.on i{color:#dbe4ff}
-.chip.zero{opacity:.5}
+.chip.zero{opacity:1;background:#f1edff !important;border-color:#d8cdf5 !important;color:#66528b}
+.chip.zero i{color:#796697}
+.chip.zero:hover{background:#e8e0fb !important;border-color:#ad97d6 !important}
 .bar{border-top:1px solid var(--line);margin-top:6px;padding-top:12px !important}
 .bar .cnt{font-weight:800;color:var(--text);font-size:15px}
 .reset{font:inherit;font-size:13px;color:var(--blue);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
