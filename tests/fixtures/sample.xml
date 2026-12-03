@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic parsing fixture, never production notice data. -->
+<rss version="2.0"><channel>
+<item><title>2027 농업로봇 기술개발 신규과제 공고 제2026-123호</title><link>https://www.mafra.go.kr/bbs/home/791/123/artclView.do</link><pubDate>2026-12-01 13:20:00</pubDate><description><![CDATA[접수기간 2026.12.03 ~ 2026.12.20 18:00
+농업로봇 기술개발 및 현장 실증을 지원합니다.
+문의 담당자 010-1234-5678 person@example.org]]></description></item>
+<item><title>직원 채용 공고</title><link>https://www.mafra.go.kr/bbs/home/791/124/artclView.do</link></item>
+</channel></rss>
