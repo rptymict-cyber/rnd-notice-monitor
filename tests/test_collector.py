@@ -15,6 +15,11 @@ def item(**kw):
     row.update(kw);return make_item(row,SPEC)
 
 class Parsing(unittest.TestCase):
+    def test_msit_documented_fields(self):
+        from sources.msit import parse
+        rows=parse('<response><header><resultCode>00</resultCode></header><body><items><item><subject>농업 연구개발 과제 공고</subject><viewUrl>https://www.msit.go.kr/bbs/view.do?nttSeqNo=123</viewUrl><pressDt>2026-12-03</pressDt><managerTel>010-1234-5678</managerTel></item></items></body></response>')
+        self.assertEqual(rows[0]['published'],'2026-12-03')
+        self.assertNotIn('managerTel',rows[0])
     def test_rss_html_and_privacy(self):
         rows=parse_rss((F/'sample.xml').read_text(encoding='utf-8'),'https://www.mafra.go.kr')
         self.assertEqual(len(rows),2)

@@ -10,7 +10,7 @@ def parse(text):
     rows=[]
     for node in soup.find_all('item'):
         def val(*names):return next((node.find(n).get_text(' ',strip=True) for n in names if node.find(n)),'')
-        rows.append(dict(title=val('subject','title'),link=val('viewUrl','url'),published=val('regDate','register','date')))
+        rows.append(dict(title=val('subject','title'),link=val('viewUrl','url'),published=val('pressDt','regDate','register','date')))
     if soup.find_all('item') and not any(r['title'] and r['link'] for r in rows):raise FetchError('API 필드 매핑 확인 필요')
     return rows
 def collect(client):
