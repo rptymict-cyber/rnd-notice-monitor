@@ -15,4 +15,4 @@ def parse(text):
     return rows
 def collect(client):
     rows=parse(client.get(URL,dict(ServiceKey=os.environ['DATA_GO_KR_KEY'],pageNo='1',numOfRows='50',returnType='xml')))
-    return rows,dict(raw_count=len(rows),note='공식 API 연결; 실인증 응답·필드 검증 필요')
+    return rows,dict(raw_count=len(rows),note='공식 API 목록 수신; 접수 일정은 공식 원문에서 확인')
