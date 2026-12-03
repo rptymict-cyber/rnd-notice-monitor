@@ -236,6 +236,7 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
 .dds select{flex:1;min-width:120px;max-width:none;min-height:42px;box-sizing:border-box;font:inherit;font-size:14px;padding:10px 12px;border:1px solid #c9d5e9;border-radius:10px;background:#f8faff;color:var(--text);cursor:pointer}
 .dds select:hover{border-color:#8ba6d6;background:#fff}
 .dds select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:860px){.dds{grid-template-columns:repeat(2,minmax(0,1fr))}.dds select{min-width:0}.dds #fKeyword{grid-column:1/-1;grid-row:1}}
 .sortlab{font-size:13px;margin-left:6px}
 @media(max-width:860px){
   .chiprow{flex-direction:column;align-items:flex-start;gap:6px}
@@ -305,7 +306,7 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
           <option value="180">지난 항목 6개월</option>
           <option value="365">지난 항목 1년</option>
           <option value="all">지난 항목 전체 기간</option>
-        </select><span class="sortlab">정렬</span><select id="fSort"><option value="date">일정 가까운 순</option><option value="org">기관순</option></select></span></div>
+        </select><select id="fKeyword" aria-label="핵심 키워드"><option value="">전체 키워드</option><option>농기계</option><option>자율주행</option><option>농업로봇</option><option>스마트팜</option><option>피지컬 AI</option><option>농업 연관기술</option><option>연관기술</option></select><span class="sortlab">정렬</span><select id="fSort"><option value="date">일정 가까운 순</option><option value="org">기관순</option></select></span></div>
       <div class="cards" id="cards"></div>
     </div>
 
@@ -444,10 +445,16 @@ let fieldOnly=false;
 try{fieldOnly=localStorage.getItem("rnd_field_only_v2")==="true";}catch(e){}
 $("#fieldOnly").checked=fieldOnly;
 function fieldVisible(i){return !!i.manual||i.relevant===true||i.relevant==="check"||!!i.demo;}
+function matchesKeyword(i,keyword){
+  if(!keyword)return true;
+  if(keyword==="피지컬 AI")return /피지컬\s*AI(?![A-Za-z0-9_])|\bPhysical\s+AI\b/i.test((i.title||"")+" "+(i.summary||""));
+  return (i.matched_keywords||[]).includes(keyword);
+}
 function setFieldOnly(value){fieldOnly=value;$("#fieldOnly").checked=value;try{localStorage.setItem("rnd_field_only_v2",String(value));}catch(e){}render();}
 $("#fieldOnly").onchange=e=>setFieldOnly(e.target.checked);
 function pass(i,o={}){
   if(fieldOnly&&!fieldVisible(i))return false;
+  if(!matchesKeyword(i,$("#fKeyword").value))return false;
   const g=o.g||kpi;
   if(!o.ignoreStage && chip){
     const grp=CHIPS.find(c=>c.n===chip);
@@ -542,7 +549,7 @@ function render(){
   renderFav();
   renderKpis(); renderChips();
   $("#qClear").hidden=!$("#q").value;
-  $("#reset").hidden=!($("#q").value||chip||$("#fOrg").value||$("#fKind").value||kpi!=="all");
+  $("#reset").hidden=!($("#q").value||chip||$("#fOrg").value||$("#fKind").value||$("#fKeyword").value||kpi!=="all");
   const list=sorted(DATA.filter(i=>pass(i)));
   $("#count").textContent=`${list.length}건`;
   $("#fieldHidden").textContent=`${fieldOnly?"숨겨진 공고":"분야 외 공고"} ${DATA.filter(i=>!fieldVisible(i)).length}건`;
@@ -577,7 +584,7 @@ $("#kpis").addEventListener("click",e=>{
   render();
 });
 $("#qClear").onclick=()=>{$("#q").value="";render();$("#q").focus();};
-$("#reset").onclick=()=>{$("#q").value="";$("#fOrg").value="";$("#fKind").value="";chip="";kpi="all";render();};
+$("#reset").onclick=()=>{$("#q").value="";$("#fOrg").value="";$("#fKind").value="";$("#fKeyword").value="";chip="";kpi="all";render();};
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!b) return; chip=(chip===b.dataset.c)?"":b.dataset.c; render();});
 function onCardClick(e){
   const act=e.target.closest("button[data-act]");
@@ -593,7 +600,7 @@ function onCardClick(e){
   if(it.link) window.open(it.link,"_blank","noopener"); else toast("이 항목은 공식 원문 링크가 아직 없습니다.");
 }
 $("#cards").addEventListener("click",onCardClick);$("#favCards").addEventListener("click",onCardClick);
-["#q","#fOrg","#fKind","#fPeriod","#fSort"].forEach(s=>$(s).addEventListener("input",render));
+["#q","#fOrg","#fKind","#fKeyword","#fPeriod","#fSort"].forEach(s=>$(s).addEventListener("input",render));
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.page));
