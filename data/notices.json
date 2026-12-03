@@ -1,12 +1,271 @@
 {
- "updated_at": null,
+ "updated_at": "2026-12-03T10:26:37+09:00",
  "schedule_kst": [
   "08:00",
   "12:00",
   "18:00"
  ],
- "sources": [],
+ "sources": [
+  {
+   "id": "mafra",
+   "name": "농림축산식품부",
+   "status": "ok",
+   "count": 1,
+   "checked_at": "2026-12-03T10:25:29+09:00",
+   "note": ""
+  },
+  {
+   "id": "rda",
+   "name": "농촌진흥청",
+   "status": "ok",
+   "count": 1,
+   "checked_at": "2026-12-03T10:25:35+09:00",
+   "note": "메인 화면의 공지 목록 기준(시범 연결)"
+  },
+  {
+   "id": "ipet",
+   "name": "농림식품기술기획평가원(IPET)",
+   "status": "fail",
+   "count": 0,
+   "checked_at": "2026-12-03T10:25:37+09:00",
+   "note": "https://www.ipet.re.kr/: robots.txt 에서 접근을 허용하지 않음"
+  },
+  {
+   "id": "koat",
+   "name": "한국농업기술진흥원(KOAT)",
+   "status": "ok",
+   "count": 5,
+   "checked_at": "2026-12-03T10:25:44+09:00",
+   "note": "메인 화면 기준(시범 연결)"
+  },
+  {
+   "id": "iris",
+   "name": "범부처통합연구지원시스템(IRIS)",
+   "status": "disabled",
+   "count": 0,
+   "checked_at": "2026-12-03T10:25:44+09:00",
+   "note": "동적 화면이라 별도 작업이 필요합니다"
+  },
+  {
+   "id": "iitp",
+   "name": "IITP · 과학기술정보통신부",
+   "status": "disabled",
+   "count": 0,
+   "checked_at": "2026-12-03T10:25:44+09:00",
+   "note": "게시판 구조 확인 전"
+  },
+  {
+   "id": "keit",
+   "name": "한국산업기술기획평가원(KEIT)",
+   "status": "disabled",
+   "count": 0,
+   "checked_at": "2026-12-03T10:25:44+09:00",
+   "note": "게시판 구조 확인 전"
+  },
+  {
+   "id": "bizinfo",
+   "name": "기업마당",
+   "status": "disabled",
+   "count": 0,
+   "checked_at": "2026-12-03T10:25:44+09:00",
+   "note": "공식 API 인증키 신청 후 연결"
+  }
+ ],
  "items": [
+  {
+   "id": "n-c3a139d08b",
+   "stage": "공모예고",
+   "title": "· 기술평가규정 일부개정(안) 대국민 사전예고 2026-12-03",
+   "org": "한국농업기술진흥원",
+   "tags": [],
+   "start": null,
+   "date": null,
+   "time": "",
+   "place": "",
+   "note": "",
+   "facts": [
+    "등록일 2026-12-03"
+   ],
+   "todo": [
+    "접수 일정과 신청 방법은 공식 원문에서 확인하세요."
+   ],
+   "source": "한국농업기술진흥원(KOAT)",
+   "link": "https://www.koat.or.kr/board/notice/16628/view.do",
+   "kind": "R&D 과제",
+   "flags": [],
+   "published_at": "2026-12-03",
+   "first_seen_at": "2026-12-03T10:25:44+09:00",
+   "last_seen_at": "2026-12-03T10:25:44+09:00",
+   "manual": false,
+   "detail_checked": true,
+   "summary": "개인정보 열람·청구 및 이의제기 - 개인정보 열람·청구 및 이의제기 + 농기자재 수출기업(AEA) + 그린바이오 화장품 소재 원료 정보 공지사항 게시글 내용 입니다 기술평가규정 일부개정(안)_공지사항.hwpx [양식] 규정검토의견서.hwp 한국농업기술진흥원 공고 제20…"
+  },
+  {
+   "id": "n-44470a83f8",
+   "stage": "공모예고",
+   "title": "· 농업기계 전문가협의회 운영지침 일부개정(안) 대국민 사전예고 2026-11-27",
+   "org": "한국농업기술진흥원",
+   "tags": [],
+   "start": null,
+   "date": null,
+   "time": "",
+   "place": "",
+   "note": "",
+   "facts": [
+    "등록일 2026-11-27"
+   ],
+   "todo": [
+    "접수 일정과 신청 방법은 공식 원문에서 확인하세요."
+   ],
+   "source": "한국농업기술진흥원(KOAT)",
+   "link": "https://www.koat.or.kr/board/notice/16608/view.do",
+   "kind": "R&D 과제",
+   "flags": [],
+   "published_at": "2026-11-27",
+   "first_seen_at": "2026-12-03T10:25:44+09:00",
+   "last_seen_at": "2026-12-03T10:25:44+09:00",
+   "manual": false,
+   "detail_checked": true,
+   "summary": "개인정보 열람·청구 및 이의제기 - 개인정보 열람·청구 및 이의제기 + 농기자재 수출기업(AEA) + 그린바이오 화장품 소재 원료 정보 공지사항 게시글 내용 입니다 1. 「농업기계 전문가협의회 운영지침」 일부개정 사전예고(안).hwpx 2. 「농업기계 전문가협의회 운영…"
+  },
+  {
+   "id": "n-10821517b8",
+   "stage": "공모예고",
+   "title": "· 편람 '농업기계 검정방법 및 기준' 제·개정(안) 사전예고 공고 2026-11-26",
+   "org": "한국농업기술진흥원",
+   "tags": [],
+   "start": null,
+   "date": null,
+   "time": "",
+   "place": "",
+   "note": "",
+   "facts": [
+    "등록일 2026-11-26"
+   ],
+   "todo": [
+    "접수 일정과 신청 방법은 공식 원문에서 확인하세요."
+   ],
+   "source": "한국농업기술진흥원(KOAT)",
+   "link": "https://www.koat.or.kr/board/notice/16605/view.do",
+   "kind": "R&D 과제",
+   "flags": [],
+   "published_at": "2026-11-26",
+   "first_seen_at": "2026-12-03T10:25:44+09:00",
+   "last_seen_at": "2026-12-03T10:25:44+09:00",
+   "manual": false,
+   "detail_checked": true,
+   "summary": "개인정보 열람·청구 및 이의제기 - 개인정보 열람·청구 및 이의제기 + 농기자재 수출기업(AEA) + 그린바이오 화장품 소재 원료 정보 공지사항 게시글 내용 입니다 1. 편람 '농업기계 검정방법 및 기준' 사전예고(안).hwpx 2. 편람 '농업기계 검정방법 및 기준'…"
+  },
+  {
+   "id": "n-1cbfd6f468",
+   "stage": "공모예고",
+   "title": "· 연구개발성과 사업화 관리규칙 전부개정(안) 대국민 사전예고 2026-11-23",
+   "org": "한국농업기술진흥원",
+   "tags": [],
+   "start": null,
+   "date": null,
+   "time": "",
+   "place": "",
+   "note": "",
+   "facts": [
+    "등록일 2026-11-23"
+   ],
+   "todo": [
+    "접수 일정과 신청 방법은 공식 원문에서 확인하세요."
+   ],
+   "source": "한국농업기술진흥원(KOAT)",
+   "link": "https://www.koat.or.kr/board/notice/16601/view.do",
+   "kind": "R&D 과제",
+   "flags": [],
+   "published_at": "2026-11-23",
+   "first_seen_at": "2026-12-03T10:25:44+09:00",
+   "last_seen_at": "2026-12-03T10:25:44+09:00",
+   "manual": false,
+   "detail_checked": true,
+   "summary": "개인정보 열람·청구 및 이의제기 - 개인정보 열람·청구 및 이의제기 + 농기자재 수출기업(AEA) + 그린바이오 화장품 소재 원료 정보 공지사항 게시글 내용 입니다 01. 연구개발성과 사업화 관리규칙_개정(안).pdf 02. 규정검토 의견서.hwp 한국농업기술진흥원 공…"
+  },
+  {
+   "id": "n-5c0b2f4389",
+   "stage": "선정결과",
+   "title": "· 2026년 제3차 경북 상주 실증단지 입주대상 선정결과 알림 2026-11-10",
+   "org": "한국농업기술진흥원",
+   "tags": [],
+   "start": null,
+   "date": "2026-11-10",
+   "time": "",
+   "place": "",
+   "note": "",
+   "facts": [
+    "등록일 2026-11-10"
+   ],
+   "todo": [
+    "접수 일정과 신청 방법은 공식 원문에서 확인하세요."
+   ],
+   "source": "한국농업기술진흥원(KOAT)",
+   "link": "https://www.koat.or.kr/board/business/16583/view.do",
+   "kind": "실증·기업지원",
+   "flags": [],
+   "published_at": "2026-11-10",
+   "first_seen_at": "2026-12-03T10:25:44+09:00",
+   "last_seen_at": "2026-12-03T10:25:44+09:00",
+   "manual": false,
+   "detail_checked": true
+  },
+  {
+   "id": "n-603988a92c",
+   "stage": "공모예고",
+   "title": "공지사항 2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 공모 사전예고 농촌진흥청 공고 제2026-268호 2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 공모예고 「국가연구개발혁신법」제9조(예고 및 공모 등) 및 「농촌진흥청 농... 자세히보기",
+   "org": "농촌진흥청",
+   "tags": [],
+   "start": null,
+   "date": null,
+   "time": "",
+   "place": "",
+   "note": "",
+   "facts": [],
+   "todo": [
+    "접수 일정과 신청 방법은 공식 원문에서 확인하세요."
+   ],
+   "source": "농촌진흥청",
+   "link": "https://www.rda.go.kr/board/board.do?mode=view&prgId=nei_ancmttEntry&dataNo=100000814213",
+   "kind": "R&D 과제",
+   "flags": [],
+   "published_at": null,
+   "first_seen_at": "2026-12-03T10:25:35+09:00",
+   "last_seen_at": "2026-12-03T10:25:35+09:00",
+   "manual": false,
+   "dedupe_key": "rda:2026-268",
+   "detail_checked": true,
+   "summary": "2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 공모 사전예고 <  공지사항<   새소식 < 정책홍보 < 농촌진흥청 이 누리집은 대한민국 공식 전자정부 누리집입니다. 지삼녀 (063-238-0798) 과학기술 연구개발사업 운영규정 년도 농업과학기술 연구개발사업…"
+  },
+  {
+   "id": "n-9b252bf2df",
+   "stage": "설명회",
+   "title": "금자 등 3개 지구 농촌용수개발사업 전략환경영향평가(초안) 공람 및 주민설명회 개최 공고 새글",
+   "org": "농림축산식품부",
+   "tags": [],
+   "start": null,
+   "date": "2026-12-01",
+   "time": "",
+   "place": "",
+   "note": "",
+   "facts": [
+    "등록일 2026-12-01"
+   ],
+   "todo": [
+    "공식 원문과 첨부 공고문으로 신청 요건을 확인하세요."
+   ],
+   "source": "농림축산식품부",
+   "link": "https://www.mafra.go.kr/bbs/home/791/582457/artclView.do",
+   "kind": "R&D 과제",
+   "flags": [],
+   "published_at": "2026-12-01",
+   "first_seen_at": "2026-12-03T10:25:26+09:00",
+   "last_seen_at": "2026-12-03T10:25:26+09:00",
+   "manual": false,
+   "detail_checked": true,
+   "summary": "Skip Navigation 이 누리집은 대한민국 공식 전자정부 누리집입니다. 공공데이터 제공 및 이용안내 보조금 부정수급자 명단 공표 농업·농촌 분야 정상화 과제 제안 인터넷발급민원(농식품부 소관) /WEB-INF/jsp/k2web/com/cop/site/layout…"
+  },
   {
    "id": "r1",
    "stage": "설명회",
