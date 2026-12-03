@@ -226,8 +226,16 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
 .bar{border-top:1px solid var(--line);margin-top:6px;padding-top:12px !important}
 .bar .cnt{font-weight:800;color:var(--text);font-size:15px}
 .reset{font:inherit;font-size:13px;color:var(--blue);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
-.dds{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.dds select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--sub);max-width:150px}
+.bar{flex-direction:column;align-items:stretch;gap:14px}
+.scope-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.field-toggle{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;min-height:42px;box-sizing:border-box;border:1px solid #c9d5e9;border-radius:10px;background:#f5f8fd;color:var(--text);font-weight:650;cursor:pointer}
+.field-toggle input{width:18px;height:18px;margin:0;accent-color:var(--blue);cursor:pointer}
+.field-toggle:has(input:checked){background:#eaf1ff;border-color:var(--blue);color:var(--blue)}
+.field-toggle:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.dds{margin-left:0;display:flex;width:100%;gap:10px;align-items:center;flex-wrap:wrap}
+.dds select{flex:1;min-width:120px;max-width:none;min-height:42px;box-sizing:border-box;font:inherit;font-size:14px;padding:10px 12px;border:1px solid #c9d5e9;border-radius:10px;background:#f8faff;color:var(--text);cursor:pointer}
+.dds select:hover{border-color:#8ba6d6;background:#fff}
+.dds select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .sortlab{font-size:13px;margin-left:6px}
 @media(max-width:860px){
   .chiprow{flex-direction:column;align-items:flex-start;gap:6px}
@@ -286,8 +294,8 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 1px}
       <div class="searchbox"><span class="mag">🔍</span><input type="search" id="q" placeholder="공고명·내용·기관 검색" autocomplete="off"><button type="button" id="qClear" class="qx" title="검색어 지우기" hidden>✕</button></div>
       <div class="chiprow"><span class="rowlab">유형</span><div class="chips" id="chips"></div></div>
       <div class="chipdesc" id="chipdesc" hidden></div>
-      <div class="bar"><span id="count" class="cnt"></span><button type="button" id="reset" class="reset" hidden>필터 초기화</button>
-        <label><input type="checkbox" id="fieldOnly" checked> 우리 분야만 보기</label><span id="fieldHidden" class="note"></span><button type="button" id="showAllFields" class="reset">전체 공고 보기</button>
+      <div class="bar"><div class="scope-row"><span id="count" class="cnt"></span><button type="button" id="reset" class="reset" hidden>필터 초기화</button>
+        <label class="field-toggle"><input type="checkbox" id="fieldOnly"> 우리 분야만 보기</label><span id="fieldHidden" class="note"></span></div>
         <span class="dds"><select id="fOrg"><option value="">전체 기관</option></select><select id="fKind"><option value="">전체 분류</option><option>R&amp;D 과제</option><option>실증·기업지원</option></select><select id="fPeriod" title="오늘부터 거꾸로 며칠 안에 마감·종료된 항목까지 보여줄지 정합니다. 접수 중·마감 임박·예정 항목은 이 설정과 상관없이 항상 보입니다.">
           <option value="none">지난 항목 안 보기</option>
           <option value="7">지난 항목 7일</option>
@@ -432,13 +440,12 @@ function dline(i){
 }
 
 // ===== 필터 =====
-let fieldOnly=true;
-try{fieldOnly=localStorage.getItem("rnd_field_only")!=="false";}catch(e){}
+let fieldOnly=false;
+try{fieldOnly=localStorage.getItem("rnd_field_only_v2")==="true";}catch(e){}
 $("#fieldOnly").checked=fieldOnly;
 function fieldVisible(i){return !!i.manual||i.relevant===true||i.relevant==="check"||!!i.demo;}
-function setFieldOnly(value){fieldOnly=value;$("#fieldOnly").checked=value;try{localStorage.setItem("rnd_field_only",String(value));}catch(e){}render();}
+function setFieldOnly(value){fieldOnly=value;$("#fieldOnly").checked=value;try{localStorage.setItem("rnd_field_only_v2",String(value));}catch(e){}render();}
 $("#fieldOnly").onchange=e=>setFieldOnly(e.target.checked);
-$("#showAllFields").onclick=()=>setFieldOnly(false);
 function pass(i,o={}){
   if(fieldOnly&&!fieldVisible(i))return false;
   const g=o.g||kpi;
@@ -538,7 +545,7 @@ function render(){
   $("#reset").hidden=!($("#q").value||chip||$("#fOrg").value||$("#fKind").value||kpi!=="all");
   const list=sorted(DATA.filter(i=>pass(i)));
   $("#count").textContent=`${list.length}건`;
-  $("#fieldHidden").textContent=`${fieldOnly?"숨겨진 공고":"분야 외 공고"} ${DATA.filter(i=>!fieldVisible(i)).length}건 ·`;
+  $("#fieldHidden").textContent=`${fieldOnly?"숨겨진 공고":"분야 외 공고"} ${DATA.filter(i=>!fieldVisible(i)).length}건`;
   if(!list.length){ $("#cards").innerHTML=`<div class="empty" style="grid-column:1/-1">${LOADED?"조건에 맞는 항목이 없습니다.":"데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."}</div>`; return; }
   $("#cards").innerHTML=list.map(cardHTML).join("");
 }
