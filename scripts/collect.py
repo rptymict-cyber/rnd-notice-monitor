@@ -67,7 +67,7 @@ def run(db,client=None,adapters=ADAPTERS,excerpt_max=None):
         else:
             try:
                 rows,meta=adapter.collect(client);status.update(meta)
-                count=0;detail_errors=0;detail_empty=0
+                count=0;detail_errors=0;detail_empty=0;stored_ids=set()
                 for row in rows:
                     item=make_item(row,spec,limit)
                     if not item:continue
@@ -82,8 +82,14 @@ def run(db,client=None,adapters=ADAPTERS,excerpt_max=None):
                                 item['detail_note']='본문 영역 파싱 확인 필요';detail_empty+=1
                         except FetchError:
                             detail_errors+=1;item['detail_note']='상세 접근 실패: 공식 원문에서 일정 확인'
-                    merge(db['items'],item)
+                    stored=merge(db['items'],item)
+                    stored_ids.add(stored['id'])
                 status.update(status='ok' if count else 'empty',count=count)
+                if status.get('coverage'):
+                    missing=len(stored_ids-{x['id'] for x in db['items']})
+                    status.update(stored_candidates=len(stored_ids),missing_candidates=missing)
+                    status['note']+=f' · 목록 분류 후 저장 {len(stored_ids)}건 / 저장 누락 {missing}건'
+                    if missing:status['partial_failure']=True
                 if not count:status['note']=(status.get('note','')+' · 접속 성공·분류 0건: 목록·분류 확인 필요').strip(' ·')
                 if detail_errors:status['note']+=f' · 상세 접근 실패 {detail_errors}건';status['partial_failure']=True
                 if detail_empty:status['note']+=f' · 본문 파싱 확인 필요 {detail_empty}건';status['partial_failure']=True
@@ -95,7 +101,6 @@ def run(db,client=None,adapters=ADAPTERS,excerpt_max=None):
         status['checked_at']=now_iso()
         statuses.append(status)
         print(json.dumps(status,ensure_ascii=False),flush=True)
-    statuses.append(dict(id='iris',name='IRIS',status='disabled',count=0,raw_count=0,http_code=None,checked_at=stamp,note='1차 수집 범위 제외; NTIS·과기부 API 보완 범위는 연결 후 확인',requests=[]))
     db['sources']=statuses;db['last_attempt_at']=now_iso();db['schedule_kst']=SCHEDULE_KST;db['excerpt_max']=limit
     if any(s['status']=='ok' for s in statuses):db['updated_at']=now_iso()
     db['items'].sort(key=lambda x:x.get('first_seen_at') or '',reverse=True)

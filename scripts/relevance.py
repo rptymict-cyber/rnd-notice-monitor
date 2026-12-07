@@ -5,6 +5,12 @@ from pathlib import Path
 
 DICTIONARY = json.loads((Path(__file__).resolve().parent.parent / 'config/keywords.json').read_text(encoding='utf-8'))
 
+def agriculture_umbrella(title, org=''):
+    agricultural=bool(re.search(r'농업|농촌진흥청|농진청|농림|축산',title)) or '농촌진흥청' in org
+    research=bool(re.search(r'연구\s*개발|R\s*&\s*D|신규\s*과제|과학\s*기술',title,re.I))
+    umbrella=bool(re.search(r'신규\s*과제|통합\s*공고|시행\s*계획|사전\s*예고|공모\s*예고|정기\s*공모|\d\s*차\s*공모',title))
+    return agricultural and research and umbrella and not any(contains(title,x) for x in DICTIONARY['exclude'])
+
 
 def contains(text, term):
     # Ignore spacing differences, but never match English abbreviations inside words.
@@ -35,11 +41,13 @@ def classify_relevance(item):
     relevant = bool(strong) or len(weak) >= 2 or bool(weak) and any(contains(text, x) for x in DICTIONARY['agriculture_context'])
     if not relevant and any(contains(title, x) for x in DICTIONARY['check']):
         relevant = 'check'
+    priority=agriculture_umbrella(title,item.get('org',''))
+    if priority and not relevant:relevant='check'
     if any(contains(title, x) for x in DICTIONARY['exclude']):
         relevant = False
     if item.get('manual'):
         relevant = True
-    return dict(matched_keywords=fields, relevant=relevant, relevance_score=score)
+    return dict(matched_keywords=fields, relevant=relevant, relevance_score=score,coverage_priority=priority)
 
 
 def annotate(items):

@@ -93,7 +93,7 @@ class Resilience(unittest.TestCase):
         db=dict(updated_at='2026-12-01T00:00:00+09:00',items=[original])
         with patch.dict(os.environ,{},clear=True),contextlib.redirect_stdout(io.StringIO()):run(db,adapters=[failed,disabled])
         self.assertEqual(len(db['items']),1);self.assertEqual(db['updated_at'],'2026-12-01T00:00:00+09:00')
-        self.assertEqual([s['status'] for s in db['sources']],['fail','disabled','disabled'])
+        self.assertEqual([s['status'] for s in db['sources']],['fail','disabled'])
     def test_partial_success_preserves_old(self):
         adapter=SimpleNamespace(SPEC=SPEC,collect=lambda c:([dict(title='농기계 실증 모집 공고',link='https://www.koat.or.kr/board/notice/999/view.do')],dict(raw_count=1)))
         db=dict(updated_at=None,items=[item()])

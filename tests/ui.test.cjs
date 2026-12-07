@@ -46,3 +46,10 @@ test('field scope defaults off, preserves manual/check, and stores explicit choi
   assert.doesNotMatch(html,/id="showAllFields"/);
   assert.doesNotMatch(html.match(/\$\("#reset"\)\.onclick=.*;/)[0],/fieldOnly|setFieldOnly/);
 });
+
+test('agricultural umbrella calls survive a specific keyword selection',()=>{
+  const context=vm.createContext({});
+  vm.runInContext(html.slice(html.indexOf('function matchesKeyword('),html.indexOf('function setFieldOnly(')),context);
+  assert.equal(vm.runInContext('matchesKeyword({coverage_priority:true},"스마트팜")',context),true);
+  assert.equal(vm.runInContext('matchesKeyword({matched_keywords:[]},"스마트팜")',context),false);
+});

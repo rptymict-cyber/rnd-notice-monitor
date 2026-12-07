@@ -1,2 +1,2 @@
-from . import mafra, rda, ipet, koat, keit, iitp, ntis, bizinfo, msit
-ADAPTERS=[mafra,rda,ipet,koat,keit,iitp,ntis,bizinfo,msit]
+from . import mafra, rda, iris, ipet, koat, keit, iitp, ntis, bizinfo, msit
+ADAPTERS=[iris,rda,mafra,ipet,koat,keit,iitp,ntis,bizinfo,msit]

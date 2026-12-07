@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 
 KST = dt.timezone(dt.timedelta(hours=9))
 EXCLUDE = re.compile(r'채용|개방형\s*직위|공무원|임용|입찰|합격자|개인정보|청렴|행정예고|입법예고|일부개정|전부개정|제·개정|규정|관리규칙|운영지침|검정방법|환경영향|주민설명회|면허|자격시험|임시보호권|용역|견적|공무직|기간제|처분')
-RND = re.compile(r'연구개발|R\s*&\s*D|\bRND\b|기술개발|과제|신기술|기술사업화|실증|스마트농업|스마트팜|농업로봇|농기계|농업기계|피지컬\s*AI|지원사업|신규지원', re.I)
+RND = re.compile(r'연구개발|협력\s*연구|공동\s*연구|R\s*&\s*D|\bRND\b|기술개발|과제|신기술|기술사업화|실증|스마트농업|스마트팜|농업로봇|농기계|농업기계|피지컬\s*AI|지원사업|신규지원', re.I)
 
 def now_iso():
     return dt.datetime.now(KST).replace(microsecond=0).isoformat()

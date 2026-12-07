@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T13:11:26+09:00",
+  "updated_at": "2026-12-07T14:36:43+09:00",
   "schedule_kst": [
     "08:07",
     "12:07",
@@ -133,10 +133,10 @@
       "id": "rda",
       "name": "농촌진흥청",
       "status": "ok",
-      "count": 1,
-      "raw_count": 17,
-      "checked_at": "2026-12-07T13:10:51+09:00",
-      "note": "공개 HTML 시범 연결; 메인 노출 공고 범위",
+      "count": 2,
+      "raw_count": 50,
+      "checked_at": "2026-12-07T14:36:43+09:00",
+      "note": "공식 공지사항 최근 5쪽 · 게시물 50건 중 분류 대상 2건 확인; 전체 기간 무누락 의미 아님 · 최근 5쪽까지만 확인; 더 오래된 공고 범위 미확인 · 목록 분류 후 저장 2건 / 저장 누락 0건",
       "http_code": 200,
       "requests": [
         {
@@ -158,8 +158,64 @@
         {
           "kind": "content",
           "http_code": 200
+        },
+        {
+          "kind": "robots",
+          "http_code": 200,
+          "allowed": true,
+          "reason": "규칙 확인"
+        },
+        {
+          "kind": "content",
+          "http_code": 200
+        },
+        {
+          "kind": "robots",
+          "http_code": 200,
+          "allowed": true,
+          "reason": "규칙 확인"
+        },
+        {
+          "kind": "content",
+          "http_code": 200
+        },
+        {
+          "kind": "robots",
+          "http_code": 200,
+          "allowed": true,
+          "reason": "규칙 확인"
+        },
+        {
+          "kind": "content",
+          "http_code": 200
+        },
+        {
+          "kind": "robots",
+          "http_code": 200,
+          "allowed": true,
+          "reason": "규칙 확인"
+        },
+        {
+          "kind": "content",
+          "http_code": 200
+        },
+        {
+          "kind": "robots",
+          "http_code": 200,
+          "allowed": true,
+          "reason": "규칙 확인"
+        },
+        {
+          "kind": "content",
+          "http_code": 200
         }
-      ]
+      ],
+      "coverage": "official_notice_list",
+      "pages_checked": 5,
+      "listed_candidates": 2,
+      "partial_failure": true,
+      "stored_candidates": 2,
+      "missing_candidates": 0
     },
     {
       "id": "ipet",
@@ -287,17 +343,134 @@
     },
     {
       "id": "iris",
-      "name": "IRIS",
-      "status": "disabled",
-      "count": 0,
-      "raw_count": 0,
-      "http_code": null,
-      "checked_at": "2026-12-07T13:10:07+09:00",
-      "note": "1차 수집 범위 제외; NTIS·과기부 API 보완 범위는 연결 후 확인",
-      "requests": []
+      "name": "IRIS 농진청 사업공고",
+      "status": "ok",
+      "count": 1,
+      "raw_count": 1,
+      "checked_at": "2026-12-07T14:36:23+09:00",
+      "note": "농진청 접수중·접수예정 공식 목록 교차 수집 · ancmIng 1/1건, ancmPre 0/0건 · 상세 1건 확인 · 목록 분류 후 저장 1건 / 저장 누락 0건",
+      "http_code": 200,
+      "requests": [
+        {
+          "kind": "robots",
+          "http_code": 200,
+          "allowed": true,
+          "reason": "규칙 확인"
+        },
+        {
+          "kind": "content",
+          "http_code": 200
+        },
+        {
+          "kind": "robots",
+          "http_code": 200,
+          "allowed": true,
+          "reason": "규칙 확인"
+        },
+        {
+          "kind": "content",
+          "http_code": 200
+        },
+        {
+          "kind": "robots",
+          "http_code": 200,
+          "allowed": true,
+          "reason": "규칙 확인"
+        },
+        {
+          "kind": "content",
+          "http_code": 200
+        }
+      ],
+      "coverage": "iris_rda_open_and_upcoming",
+      "coverage_checks": [
+        {
+          "state": "ancmIng",
+          "pages": 1,
+          "reported": 1,
+          "discovered": 1
+        },
+        {
+          "state": "ancmPre",
+          "pages": 1,
+          "reported": 0,
+          "discovered": 0
+        }
+      ],
+      "partial_failure": false,
+      "stored_candidates": 1,
+      "missing_candidates": 0
     }
   ],
   "items": [
+    {
+      "id": "n-e9abbe2bcf7f6608",
+      "title": "신기술 농업기계 지정 사전예고",
+      "org": "농촌진흥청",
+      "stage": "공모예고",
+      "source": "농촌진흥청",
+      "source_id": "rda",
+      "post_id": "www.rda.go.kr/board/board.do:dataNo=100000812148",
+      "link": "https://www.rda.go.kr/board/board.do?boardId=ancmtt&currPage=4&dataNo=100000812148&menu_id=pun&mode=updateCnt&prgId=nei_ancmttEntry&searchKey=&searchVal=",
+      "notice_number": "2026-186",
+      "kind": "R&D 과제",
+      "flags": [],
+      "tags": [],
+      "start": null,
+      "date": null,
+      "time": "",
+      "place": "",
+      "note": "",
+      "facts": [],
+      "todo": [
+        "신청 요건과 일정은 공식 원문에서 확인하세요."
+      ],
+      "summary": "농촌진흥청 공고 제2026-186호",
+      "published_at": "2026-07-22",
+      "first_seen_at": "2026-12-07T14:36:43+09:00",
+      "last_seen_at": "2026-12-07T14:36:43+09:00",
+      "manual": false,
+      "excerpt_verified": true,
+      "matched_keywords": [
+        "농기계"
+      ],
+      "relevant": true,
+      "relevance_score": 4,
+      "coverage_priority": false
+    },
+    {
+      "id": "n-15e0f817969a8440",
+      "title": "2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 1차공모",
+      "org": "농촌진흥청",
+      "stage": "정식공고",
+      "source": "IRIS 농진청 사업공고",
+      "source_id": "iris",
+      "post_id": "www.iris.go.kr/contents/retrieveBsnsAncmView.do:ancmId=025097",
+      "link": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025097",
+      "notice_number": "2026-289",
+      "kind": "R&D 과제",
+      "flags": [],
+      "tags": [],
+      "start": "2026-12-07",
+      "date": "2027-01-05",
+      "time": "",
+      "place": "",
+      "note": "",
+      "facts": [],
+      "todo": [
+        "신청 요건과 일정은 공식 원문에서 확인하세요."
+      ],
+      "summary": "년도 농촌진흥청 농업과학기술 연구개발사업 신규과제",
+      "published_at": "2026-12-07",
+      "first_seen_at": "2026-12-07T14:36:23+09:00",
+      "last_seen_at": "2026-12-07T14:36:23+09:00",
+      "manual": false,
+      "excerpt_verified": true,
+      "matched_keywords": [],
+      "relevant": "check",
+      "relevance_score": 0,
+      "coverage_priority": true
+    },
     {
       "id": "n-8121cf3472c48b29",
       "title": "2027년 사이버보안 데이터 확보·공급 지원사업」 수행기관 모집 공고",
@@ -328,7 +501,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-2cb824c7b4e537c9",
@@ -360,7 +534,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-d58f53ecf71bca8f",
@@ -392,7 +567,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-6c3df467bc651e94",
@@ -424,7 +600,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-81841a191de5203d",
@@ -456,7 +633,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-3b5b41d55fcb5d7b",
@@ -490,7 +668,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-f952d344bbef643a",
@@ -524,7 +703,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-0527d6dcfb36a8fb",
@@ -558,7 +738,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-3d2db8f74ed7e51e",
@@ -590,7 +771,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-eb0ee546ff9bd671",
@@ -622,7 +804,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": "check",
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-6e68b341003a3281",
@@ -654,7 +837,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-270e71f5845daec3",
@@ -690,7 +874,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-f2019dbdb1edf9dd",
@@ -724,7 +909,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-3b1c5641f1c56a78",
@@ -756,7 +942,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-329c69f6bc0a3a89",
@@ -788,7 +975,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-7fec1fa697045799",
@@ -820,7 +1008,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-c2e18997d09c50df",
@@ -846,7 +1035,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "산업통상부「AI 빅데이터 기반 의료바이오 첨단기기 연구제조센터 구축사업」을 통해 창원시가 지원하는 2026년 의료기기 부품ㆍ모듈 국산화 및 기술개발 지원사업을 안내하오니 관심있는 ",
+      "summary": "산업통상부「AI 빅데이터 기반 의료바이오 첨단기기 연구제조센터 구축사업」을 통해 창원시가 지원하는 2026년 의료기기 부품ㆍ모듈 국산화 및 기술개발 지원사업을 안내하오니 관심있는",
       "published_at": "2026-11-24",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -856,7 +1045,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-98aebc8ab2ad1da1",
@@ -890,7 +1080,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 2
+      "relevance_score": 2,
+      "coverage_priority": false
     },
     {
       "id": "n-7c9f826ae5e0b95d",
@@ -914,7 +1105,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "개인정보보호위원회와 한국인터넷진흥원은 국내 마이데이터 제도 및 이종 산업 간 연계체계의 안정적 운영을 위하여 2027년 마이데이터 중계 인프라 운영 지원사업의 참가기업 및 기관을 ",
+      "summary": "개인정보보호위원회와 한국인터넷진흥원은 국내 마이데이터 제도 및 이종 산업 간 연계체계의 안정적 운영을 위하여 2027년 마이데이터 중계 인프라 운영 지원사업의 참가기업 및 기관을",
       "published_at": "2026-11-23",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -922,7 +1113,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-767931cdf71d0308",
@@ -946,7 +1138,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "한국장애인고용공단은 중소기업의 기술보호 역량을 높이고 공정한 기술 거래 환경을 조성하기 위해 ‘중소기업 기술자료 임치계약 지원사업’ 참여기업을 아래와 같이 모집하고 있으니 참여를 ",
+      "summary": "한국장애인고용공단은 중소기업의 기술보호 역량을 높이고 공정한 기술 거래 환경을 조성하기 위해 ‘중소기업 기술자료 임치계약 지원사업’ 참여기업을 아래와 같이 모집하고 있으니 참여를",
       "published_at": "2026-11-19",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -954,7 +1146,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-96cf80a5e83f0022",
@@ -990,7 +1183,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-935de66ab04c7c17",
@@ -1014,7 +1208,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "2027년 수산식품 국제식품인증 취득 지원사업 신청자를 아래와 같이 모집 공고하오니, 본 사업을 추진코자 하는 수산물 및 수산가공식품의 생산ㆍ제조ㆍ유통업체에서는 2026년 12월 ",
+      "summary": "2027년 수산식품 국제식품인증 취득 지원사업 신청자를 아래와 같이 모집 공고하오니, 본 사업을 추진코자 하는 수산물 및 수산가공식품의 생산ㆍ제조ㆍ유통업체에서는 2026년 12월",
       "published_at": "2026-11-17",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -1022,7 +1216,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-d8e4e9e3990285d5",
@@ -1056,7 +1251,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-2764baa05ee75359",
@@ -1090,7 +1286,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-745b7693e029dda1",
@@ -1124,7 +1321,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-77e513265a98b68d",
@@ -1158,7 +1356,8 @@
         "연관기술"
       ],
       "relevant": "check",
-      "relevance_score": 2
+      "relevance_score": 2,
+      "coverage_priority": false
     },
     {
       "id": "n-e210fdb482869428",
@@ -1190,7 +1389,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-e8904cbf10d65b0e",
@@ -1222,7 +1422,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-c37c4d17b0c962d3",
@@ -1254,7 +1455,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-ed13ca7cb3383eb3",
@@ -1288,7 +1490,8 @@
         "농업 연관기술"
       ],
       "relevant": true,
-      "relevance_score": 12
+      "relevance_score": 12,
+      "coverage_priority": false
     },
     {
       "id": "n-762f3bd894d01df4",
@@ -1314,7 +1517,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "경상남도내 바이오기업의 소비자 신뢰확보 및 제품 판매촉진을 위해 추진하는 「2026년 우수바이오제품 품질인증 맞춤형 바우처 지원사업 」을 다음과 같이 공고하오니 많은 관심과 참여 ",
+      "summary": "경상남도내 바이오기업의 소비자 신뢰확보 및 제품 판매촉진을 위해 추진하는 「2026년 우수바이오제품 품질인증 맞춤형 바우처 지원사업 」을 다음과 같이 공고하오니 많은 관심과 참여",
       "published_at": "2026-10-19",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -1322,7 +1525,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-c435bc9145d150c1",
@@ -1354,7 +1558,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-e2796723d13a58cf",
@@ -1378,7 +1583,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "산업통상부 [혼합현실(Mixed Reality) 기반 피지컬AI 자율실험 기반구축]과 관련하여 피지컬 AI 전문기업 육성 및 경쟁력 확보를 위해 맞춤형 지원사업을 추진하오니 관심 ",
+      "summary": "산업통상부 [혼합현실(Mixed Reality) 기반 피지컬AI 자율실험 기반구축]과 관련하여 피지컬 AI 전문기업 육성 및 경쟁력 확보를 위해 맞춤형 지원사업을 추진하오니 관심",
       "published_at": "2026-10-15",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -1389,7 +1594,8 @@
         "연관기술"
       ],
       "relevant": true,
-      "relevance_score": 12
+      "relevance_score": 12,
+      "coverage_priority": false
     },
     {
       "id": "n-1dcc9d498a4220e1",
@@ -1423,7 +1629,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-9194a78cd70c423d",
@@ -1455,7 +1662,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-13cb2fbd07c7ec3f",
@@ -1487,7 +1695,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-4c8fa7bdfc4822b5",
@@ -1519,7 +1728,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-fbcb9acf54ab4b95",
@@ -1553,7 +1763,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-4290695c8675bcb6",
@@ -1577,7 +1788,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "산업통상자원부 ⸢AI 빅데이터 기반 의료바이오 첨단기기 연구제조센터 구축사업 ⸥을 통해 창원시가 지원하는 2026년 창원지능형의료기기지원센터 활성화 지원사업을 안내하오니 관심있는 ",
+      "summary": "산업통상자원부 ⸢AI 빅데이터 기반 의료바이오 첨단기기 연구제조센터 구축사업 ⸥을 통해 창원시가 지원하는 2026년 창원지능형의료기기지원센터 활성화 지원사업을 안내하오니 관심있는",
       "published_at": "2026-09-30",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -1587,7 +1798,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-0c37bb6cb5b289d5",
@@ -1611,7 +1823,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "2026년도 전라남도가 지원하는 시제품 제작 장비사용 수수료 지원사업 수행기관으로 지정된 (재)남해안권발효식품산업지원센터에서 농식품업체를 대상으로 모집을 안내하오니, 해당 참여를 ",
+      "summary": "2026년도 전라남도가 지원하는 시제품 제작 장비사용 수수료 지원사업 수행기관으로 지정된 (재)남해안권발효식품산업지원센터에서 농식품업체를 대상으로 모집을 안내하오니, 해당 참여를",
       "published_at": "2026-09-29",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -1619,7 +1831,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-1402d5dc9456d3af",
@@ -1651,7 +1864,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-a32eb3eef4fd9171",
@@ -1685,7 +1899,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-92193958b863413d",
@@ -1717,7 +1932,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-85c0c06ef83e7868",
@@ -1749,7 +1965,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-9a5dd4714f22578e",
@@ -1781,7 +1998,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-087ed553d6f5a30e",
@@ -1813,7 +2031,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-27c92380cd1d1a30",
@@ -1837,7 +2056,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "의료기기에 사용되는 센서소자 등 의료기기 반도체, 개발 및 실증지원을 위하여 산업통상부와 강원특별자치도 및 원주시가 지원하는「2026년 의료기기 반도체 관련실증 지원 프로그램」을 ",
+      "summary": "의료기기에 사용되는 센서소자 등 의료기기 반도체, 개발 및 실증지원을 위하여 산업통상부와 강원특별자치도 및 원주시가 지원하는「2026년 의료기기 반도체 관련실증 지원 프로그램」을",
       "published_at": "2026-09-07",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -1847,7 +2066,8 @@
         "연관기술"
       ],
       "relevant": "check",
-      "relevance_score": 2
+      "relevance_score": 2,
+      "coverage_priority": false
     },
     {
       "id": "n-9d7b5be03719c4a1",
@@ -1871,7 +2091,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "공조부품, 센서 및 지능형(AI) 제어 모듈 산업의 글로벌 시장경쟁력 강화를 위하여 추진하고 있는 「글로벌 시장 대응 AI기반 공조부품 성능평가 인프라 고도화 지원사업」을 아래와 ",
+      "summary": "공조부품, 센서 및 지능형(AI) 제어 모듈 산업의 글로벌 시장경쟁력 강화를 위하여 추진하고 있는 「글로벌 시장 대응 AI기반 공조부품 성능평가 인프라 고도화 지원사업」을 아래와",
       "published_at": "2026-09-07",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -1881,7 +2101,8 @@
         "연관기술"
       ],
       "relevant": true,
-      "relevance_score": 8
+      "relevance_score": 8,
+      "coverage_priority": false
     },
     {
       "id": "n-c748415e77e9a0c3",
@@ -1905,7 +2126,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "창원시 소재 기업의 기술적 애로해소 및 사업화 지원을 통해 창원 강소특구 특화분야산업을 육성하기 위하여 2026년 강소특구 이노테크 기업육성(AI-CNC 기반 제품 실증 및 성능 ",
+      "summary": "창원시 소재 기업의 기술적 애로해소 및 사업화 지원을 통해 창원 강소특구 특화분야산업을 육성하기 위하여 2026년 강소특구 이노테크 기업육성(AI-CNC 기반 제품 실증 및 성능",
       "published_at": "2026-08-28",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -1915,7 +2136,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-3b5f336eeff8f102",
@@ -1947,7 +2169,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-66e36250ed526644",
@@ -1979,7 +2202,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-468d0813aaeb1de4",
@@ -2011,7 +2235,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-bb1a51a2f8cf0823",
@@ -2043,7 +2268,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-9bd88d60f0d22273",
@@ -2075,7 +2301,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-b2093330f6bdb1f4",
@@ -2107,7 +2334,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-9be3576a0cb84edc",
@@ -2139,7 +2367,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-643e037af0a25798",
@@ -2171,7 +2400,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-90d14b0f8cdddfc5",
@@ -2203,7 +2433,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-189faf6d12a9f25c",
@@ -2227,7 +2458,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "부산지역 내 항공부품산업 관련 기업을 대상으로 기업지원을 수행하여 관련 산업을 선도할 수 있는 기업의 역량을 강화하고, 매출 증대와 고용창출에 기여하고자「2026년도 항공부품산업 ",
+      "summary": "부산지역 내 항공부품산업 관련 기업을 대상으로 기업지원을 수행하여 관련 산업을 선도할 수 있는 기업의 역량을 강화하고, 매출 증대와 고용창출에 기여하고자「2026년도 항공부품산업",
       "published_at": "2026-07-13",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-07T13:11:21+09:00",
@@ -2235,7 +2466,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-805cac6639a8c794",
@@ -2267,7 +2499,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-16ef3b0bb9a449ba",
@@ -2299,7 +2532,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-e8b8260dacda4ccf",
@@ -2333,7 +2567,8 @@
         "연관기술"
       ],
       "relevant": false,
-      "relevance_score": 6
+      "relevance_score": 6,
+      "coverage_priority": false
     },
     {
       "id": "n-81c7944074d54aa8",
@@ -2365,7 +2600,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-862e8035a53780c4",
@@ -2397,7 +2633,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-6fb4e2451beceece",
@@ -2429,7 +2666,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-544a2d0d9c684df6",
@@ -2461,7 +2699,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-05f067da3f2be617",
@@ -2493,7 +2732,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-eda17b14a521b69a",
@@ -2525,7 +2765,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-b6f24847e959f06a",
@@ -2557,7 +2798,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-e0cebe151007010d",
@@ -2589,7 +2831,8 @@
       "excerpt_verified": true,
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-815f3815aef4b1a4",
@@ -2625,7 +2868,8 @@
         "농기계"
       ],
       "relevant": true,
-      "relevance_score": 4
+      "relevance_score": 4,
+      "coverage_priority": false
     },
     {
       "id": "n-b19b3dec94704524",
@@ -2661,7 +2905,8 @@
       "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-78e821dc87b5cb32",
@@ -2694,7 +2939,8 @@
       "detail_note": "본문 영역 파싱 확인 필요",
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-8d83cf6d76b6de11",
@@ -2729,7 +2975,8 @@
       "detail_note": "본문 영역 파싱 확인 필요",
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-9b621af63b6dbe63",
@@ -2764,7 +3011,8 @@
       "detail_note": "본문 영역 파싱 확인 필요",
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-c3a139d08b",
@@ -2798,7 +3046,8 @@
       "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-44470a83f8",
@@ -2834,7 +3083,8 @@
         "농기계"
       ],
       "relevant": true,
-      "relevance_score": 4
+      "relevance_score": 4,
+      "coverage_priority": false
     },
     {
       "id": "n-10821517b8",
@@ -2870,7 +3120,8 @@
         "농기계"
       ],
       "relevant": true,
-      "relevance_score": 4
+      "relevance_score": 4,
+      "coverage_priority": false
     },
     {
       "id": "n-1cbfd6f468",
@@ -2904,7 +3155,8 @@
       "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-5c0b2f4389",
@@ -2937,7 +3189,8 @@
       "summary": "",
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "n-603988a92c",
@@ -2955,12 +3208,12 @@
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
       "source": "농촌진흥청",
-      "link": "https://www.rda.go.kr/board/board.do?dataNo=100000814213&mode=view&prgId=nei_ancmttEntry",
+      "link": "https://www.rda.go.kr/board/board.do?boardId=ancmtt&currPage=1&dataNo=100000814213&menu_id=pun&mode=updateCnt&prgId=nei_ancmttEntry&searchKey=&searchVal=",
       "kind": "R&D 과제",
       "flags": [],
-      "published_at": null,
+      "published_at": "2026-11-19",
       "first_seen_at": "2026-12-03T10:25:35+09:00",
-      "last_seen_at": "2026-12-07T13:10:51+09:00",
+      "last_seen_at": "2026-12-07T14:36:41+09:00",
       "manual": false,
       "dedupe_key": "rda:2026-268",
       "detail_checked": true,
@@ -2971,8 +3224,9 @@
       "excerpt_verified": true,
       "detail_note": "상세 접근 실패: 공식 원문에서 일정 확인",
       "matched_keywords": [],
-      "relevant": false,
-      "relevance_score": 0
+      "relevant": "check",
+      "relevance_score": 0,
+      "coverage_priority": true
     },
     {
       "id": "n-9b252bf2df",
@@ -3006,7 +3260,8 @@
       "excluded_reason": "공고 분류 재검증: R&D·기업지원 모집 대상 아님",
       "matched_keywords": [],
       "relevant": false,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "r1",
@@ -3040,7 +3295,8 @@
       "excluded_reason": "공식 기관 원문 링크 미확보: 뉴스 등 원본 기록 보존, 게시 보류",
       "matched_keywords": [],
       "relevant": true,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "r2",
@@ -3077,7 +3333,8 @@
       "excluded_reason": "공식 기관 원문 링크 미확보: 뉴스 등 원본 기록 보존, 게시 보류",
       "matched_keywords": [],
       "relevant": true,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     },
     {
       "id": "r3",
@@ -3116,7 +3373,8 @@
         "연관기술"
       ],
       "relevant": true,
-      "relevance_score": 8
+      "relevance_score": 8,
+      "coverage_priority": false
     },
     {
       "id": "r4",
@@ -3153,7 +3411,8 @@
         "농업 연관기술"
       ],
       "relevant": true,
-      "relevance_score": 4
+      "relevance_score": 4,
+      "coverage_priority": false
     },
     {
       "id": "r5",
@@ -3193,9 +3452,10 @@
       "note": "일정 확인 필요",
       "matched_keywords": [],
       "relevant": true,
-      "relevance_score": 0
+      "relevance_score": 0,
+      "coverage_priority": false
     }
   ],
-  "last_attempt_at": "2026-12-07T13:11:26+09:00",
+  "last_attempt_at": "2026-12-07T14:36:43+09:00",
   "excerpt_max": 100
 }
