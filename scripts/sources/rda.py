@@ -27,8 +27,9 @@ def collect(client):
         if not any(re.search(r'currPage='+str(page+1)+r'(?:&|$)',a['href']) for a in soup.select('a[href]')):
             complete=True;break
     if not pages:raise FetchError(errors[0] if errors else '공지 목록 확인 실패')
+    fetch_failures=len(errors)
     if not complete and not errors:errors.append(f'최근 {MAX_PAGES}쪽까지만 확인; 더 오래된 공고 범위 미확인')
     candidates=sum(bool(classify(r['title'])) for r in rows)
     return rows,dict(raw_count=len(rows),coverage='official_notice_list',pages_checked=pages,
-        listed_candidates=candidates,partial_failure=bool(errors),
+        listed_candidates=candidates,partial_failure=bool(errors),fetch_failures=fetch_failures,
         note=f'공식 공지사항 최근 {pages}쪽 · 게시물 {len(rows)}건 중 분류 대상 {candidates}건 확인; 전체 기간 무누락 의미 아님'+(' · '+'; '.join(errors) if errors else ''))

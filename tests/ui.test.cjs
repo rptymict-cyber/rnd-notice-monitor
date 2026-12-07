@@ -53,3 +53,18 @@ test('agricultural umbrella calls survive a specific keyword selection',()=>{
   assert.equal(vm.runInContext('matchesKeyword({coverage_priority:true},"스마트팜")',context),true);
   assert.equal(vm.runInContext('matchesKeyword({matched_keywords:[]},"스마트팜")',context),false);
 });
+
+test('failed/stale RDA paths warn even when unrelated sources succeed',()=>{
+  const context=vm.createContext({});
+  vm.runInContext(html.slice(html.indexOf('function criticalCoverageWarning('),html.indexOf('function renderStatus(')),context);
+  const now=Date.parse('2026-12-07T05:00:00Z');
+  const healthy=[{id:'rda',status:'ok',partial_failure:true,fetch_failures:0,checked_at:'2026-12-07T04:00:00Z'},{id:'iris',status:'ok',checked_at:'2026-12-07T04:00:00Z'}];
+  context.now=now;context.meta={sources:healthy};
+  assert.equal(vm.runInContext('criticalCoverageWarning(meta,now)',context),false);
+  context.meta={sources:[healthy[0],{...healthy[1],status:'fail'}]};
+  assert.equal(vm.runInContext('criticalCoverageWarning(meta,now)',context),true);
+  context.meta={sources:[{...healthy[0],checked_at:'2026-12-05T04:00:00Z'},healthy[1]]};
+  assert.equal(vm.runInContext('criticalCoverageWarning(meta,now)',context),true);
+  context.meta={sources:[healthy[0],{...healthy[1],status:'empty',coverage_checks:[{pages:1,reported:0},{pages:1,reported:0}]}]};
+  assert.equal(vm.runInContext('criticalCoverageWarning(meta,now)',context),false);
+});
