@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T01:31:27+09:00",
+  "updated_at": "2026-12-24T12:10:35+09:00",
   "schedule_kst": [
     "08:07",
     "12:07",
@@ -12,7 +12,7 @@
       "status": "ok",
       "count": 1,
       "raw_count": 1,
-      "checked_at": "2026-12-24T01:29:09+09:00",
+      "checked_at": "2026-12-24T12:08:42+09:00",
       "note": "농진청 접수중·접수예정 공식 목록 교차 수집 · ancmIng 1/1건, ancmPre 0/0건 · 상세 1건 확인 · 목록 분류 후 저장 1건 / 저장 누락 0건",
       "http_code": 200,
       "requests": [
@@ -69,284 +69,24 @@
     {
       "id": "rda",
       "name": "농촌진흥청",
-      "status": "ok",
-      "count": 9,
-      "raw_count": 50,
-      "checked_at": "2026-12-24T01:30:02+09:00",
-      "note": "공식 공지사항 최근 5쪽 · 게시물 50건 중 분류 대상 9건 확인; 전체 기간 무누락 의미 아님 · 최근 5쪽까지만 확인; 더 오래된 공고 범위 미확인 · 목록 분류 후 저장 9건 / 저장 누락 0건",
-      "http_code": 200,
-      "requests": [
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        }
-      ],
-      "coverage": "official_notice_list",
-      "pages_checked": 5,
-      "listed_candidates": 9,
-      "partial_failure": true,
-      "fetch_failures": 0,
-      "stored_candidates": 9,
-      "missing_candidates": 0
+      "status": "fail",
+      "count": 0,
+      "raw_count": 0,
+      "checked_at": "2026-12-24T12:08:54+09:00",
+      "note": "네트워크 연결 실패 또는 시간 초과",
+      "http_code": null,
+      "requests": []
     },
     {
       "id": "mafra",
       "name": "농림축산식품부",
-      "status": "ok",
-      "count": 5,
-      "raw_count": 100,
-      "checked_at": "2026-12-24T01:30:39+09:00",
-      "note": "",
-      "http_code": 200,
-      "requests": [
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 302
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 302
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 302
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 302
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 302
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 302
-        },
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        }
-      ],
-      "partial_failure": false
+      "status": "fail",
+      "count": 0,
+      "raw_count": 0,
+      "checked_at": "2026-12-24T12:09:43+09:00",
+      "note": "농식품부 RSS·HTML 모두 수집 실패",
+      "http_code": null,
+      "requests": []
     },
     {
       "id": "ipet",
@@ -354,7 +94,7 @@
       "status": "fail",
       "count": 0,
       "raw_count": 0,
-      "checked_at": "2026-12-24T01:30:43+09:00",
+      "checked_at": "2026-12-24T12:09:46+09:00",
       "note": "robots.txt 접근 금지: 우회하지 않음",
       "http_code": null,
       "requests": [
@@ -372,7 +112,7 @@
       "status": "fail",
       "count": 0,
       "raw_count": 0,
-      "checked_at": "2026-12-24T01:30:51+09:00",
+      "checked_at": "2026-12-24T12:09:51+09:00",
       "note": "robots.txt 확인 불가: 본문 접근 보류",
       "http_code": null,
       "requests": [
@@ -390,7 +130,7 @@
       "status": "fail",
       "count": 0,
       "raw_count": 0,
-      "checked_at": "2026-12-24T01:31:03+09:00",
+      "checked_at": "2026-12-24T12:10:04+09:00",
       "note": "네트워크 연결 실패 또는 시간 초과",
       "http_code": null,
       "requests": []
@@ -401,7 +141,7 @@
       "status": "fail",
       "count": 0,
       "raw_count": 0,
-      "checked_at": "2026-12-24T01:31:10+09:00",
+      "checked_at": "2026-12-24T12:10:10+09:00",
       "note": "네트워크 연결 실패 또는 시간 초과",
       "http_code": null,
       "requests": []
@@ -412,7 +152,7 @@
       "status": "disabled",
       "count": 0,
       "raw_count": 0,
-      "checked_at": "2026-12-24T01:31:10+09:00",
+      "checked_at": "2026-12-24T12:10:10+09:00",
       "note": "연결 대기: GitHub Secret NTIS_RSS_URL 미등록",
       "http_code": null,
       "requests": []
@@ -420,46 +160,24 @@
     {
       "id": "bizinfo",
       "name": "기업마당",
-      "status": "ok",
-      "count": 64,
-      "raw_count": 100,
-      "checked_at": "2026-12-24T01:31:21+09:00",
-      "note": "기술 분야 최대 100건 요청; 마감 후 사라진 공고도 기존 기록 유지",
-      "http_code": 200,
-      "requests": [
-        {
-          "kind": "robots",
-          "http_code": 200,
-          "allowed": true,
-          "reason": "규칙 확인"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        }
-      ]
+      "status": "fail",
+      "count": 0,
+      "raw_count": 0,
+      "checked_at": "2026-12-24T12:10:23+09:00",
+      "note": "네트워크 연결 실패 또는 시간 초과",
+      "http_code": null,
+      "requests": []
     },
     {
       "id": "msit",
       "name": "과학기술정보통신부 사업공고 API",
-      "status": "ok",
-      "count": 7,
-      "raw_count": 10,
-      "checked_at": "2026-12-24T01:31:27+09:00",
-      "note": "공식 API 목록 수신; 접수 일정은 공식 원문에서 확인",
-      "http_code": 200,
-      "requests": [
-        {
-          "kind": "robots",
-          "http_code": 400,
-          "allowed": true,
-          "reason": "공식 API 게이트웨이 robots 미제공(HTTP400·서비스 없음)"
-        },
-        {
-          "kind": "content",
-          "http_code": 200
-        }
-      ]
+      "status": "fail",
+      "count": 0,
+      "raw_count": 0,
+      "checked_at": "2026-12-24T12:10:35+09:00",
+      "note": "네트워크 연결 실패 또는 시간 초과",
+      "http_code": null,
+      "requests": []
     }
   ],
   "items": [
@@ -551,7 +269,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "도로ㆍ교통분야 기술발전 및 중소기업의 혁신성장을 위해 한국도로공사는 2027년도 제1차「중소기업 기술개발 지원사업」을 아래와 같이 공고하오니 동 사업에 참여하고자 하는 중소기업은 ",
+      "summary": "도로ㆍ교통분야 기술발전 및 중소기업의 혁신성장을 위해 한국도로공사는 2027년도 제1차「중소기업 기술개발 지원사업」을 아래와 같이 공고하오니 동 사업에 참여하고자 하는 중소기업은",
       "published_at": "2026-12-23",
       "first_seen_at": "2026-12-24T01:31:21+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -956,7 +674,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "과학기술정보통신부와 전북특별자치도가 지원하고 (재)전북테크노파크가 주관하는 「전북특별자치도 과학기술혁신지원사업(4극3특)」 오픈이노베이션 랩의 일환으로, 원투자파트너스(주)에서는 ",
+      "summary": "과학기술정보통신부와 전북특별자치도가 지원하고 (재)전북테크노파크가 주관하는 「전북특별자치도 과학기술혁신지원사업(4극3특)」 오픈이노베이션 랩의 일환으로, 원투자파트너스(주)에서는",
       "published_at": "2026-12-21",
       "first_seen_at": "2026-12-21T19:25:20+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -2054,7 +1772,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "인천광역시와 한국생산기술연구원에서는 관내 반도체 분야 중소ㆍ중견기업을 대상으로 맞춤형 연구개발(R&D) 및 기술사업화 지원을 통해 반도체 후공정 소부장 산업의 경쟁력을 강화하고, ",
+      "summary": "인천광역시와 한국생산기술연구원에서는 관내 반도체 분야 중소ㆍ중견기업을 대상으로 맞춤형 연구개발(R&D) 및 기술사업화 지원을 통해 반도체 후공정 소부장 산업의 경쟁력을 강화하고,",
       "published_at": "2026-12-09",
       "first_seen_at": "2026-12-09T16:39:27+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -2399,13 +2117,13 @@
     },
     {
       "id": "n-15e0f817969a8440",
-      "title": "2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 1차공모 및 공모설명회 알림",
+      "title": "2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 1차공모",
       "org": "농촌진흥청",
-      "stage": "설명회",
-      "source": "농촌진흥청",
-      "source_id": "rda",
-      "post_id": "www.rda.go.kr/board/board.do:dataNo=100000814564",
-      "link": "https://www.rda.go.kr/board/board.do?boardId=ancmtt&currPage=1&dataNo=100000814564&menu_id=pun&mode=updateCnt&prgId=nei_ancmttEntry&searchKey=&searchVal=",
+      "stage": "정식공고",
+      "source": "IRIS 농진청 사업공고",
+      "source_id": "iris",
+      "post_id": "www.iris.go.kr/contents/retrieveBsnsAncmView.do:ancmId=025097",
+      "link": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025097",
       "notice_number": "2026-289",
       "kind": "R&D 과제",
       "flags": [],
@@ -2422,7 +2140,7 @@
       "summary": "년도 농촌진흥청 농업과학기술 연구개발사업 신규과제",
       "published_at": "2026-12-07",
       "first_seen_at": "2026-12-07T14:36:23+09:00",
-      "last_seen_at": "2026-12-24T01:29:39+09:00",
+      "last_seen_at": "2026-12-24T12:08:42+09:00",
       "manual": false,
       "excerpt_verified": true,
       "matched_keywords": [],
@@ -3476,7 +3194,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "경상남도내 바이오기업의 소비자 신뢰확보 및 제품 판매촉진을 위해 추진하는 「2026년 우수바이오제품 품질인증 맞춤형 바우처 지원사업 」을 다음과 같이 공고하오니 많은 관심과 참여 ",
+      "summary": "경상남도내 바이오기업의 소비자 신뢰확보 및 제품 판매촉진을 위해 추진하는 「2026년 우수바이오제품 품질인증 맞춤형 바우처 지원사업 」을 다음과 같이 공고하오니 많은 관심과 참여",
       "published_at": "2026-10-19",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -3542,7 +3260,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "산업통상부 [혼합현실(Mixed Reality) 기반 피지컬AI 자율실험 기반구축]과 관련하여 피지컬 AI 전문기업 육성 및 경쟁력 확보를 위해 맞춤형 지원사업을 추진하오니 관심 ",
+      "summary": "산업통상부 [혼합현실(Mixed Reality) 기반 피지컬AI 자율실험 기반구축]과 관련하여 피지컬 AI 전문기업 육성 및 경쟁력 확보를 위해 맞춤형 지원사업을 추진하오니 관심",
       "published_at": "2026-10-15",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -3747,7 +3465,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "산업통상자원부 ⸢AI 빅데이터 기반 의료바이오 첨단기기 연구제조센터 구축사업 ⸥을 통해 창원시가 지원하는 2026년 창원지능형의료기기지원센터 활성화 지원사업을 안내하오니 관심있는 ",
+      "summary": "산업통상자원부 ⸢AI 빅데이터 기반 의료바이오 첨단기기 연구제조센터 구축사업 ⸥을 통해 창원시가 지원하는 2026년 창원지능형의료기기지원센터 활성화 지원사업을 안내하오니 관심있는",
       "published_at": "2026-09-30",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -3782,7 +3500,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "2026년도 전라남도가 지원하는 시제품 제작 장비사용 수수료 지원사업 수행기관으로 지정된 (재)남해안권발효식품산업지원센터에서 농식품업체를 대상으로 모집을 안내하오니, 해당 참여를 ",
+      "summary": "2026년도 전라남도가 지원하는 시제품 제작 장비사용 수수료 지원사업 수행기관으로 지정된 (재)남해안권발효식품산업지원센터에서 농식품업체를 대상으로 모집을 안내하오니, 해당 참여를",
       "published_at": "2026-09-29",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -4015,7 +3733,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "의료기기에 사용되는 센서소자 등 의료기기 반도체, 개발 및 실증지원을 위하여 산업통상부와 강원특별자치도 및 원주시가 지원하는「2026년 의료기기 반도체 관련실증 지원 프로그램」을 ",
+      "summary": "의료기기에 사용되는 센서소자 등 의료기기 반도체, 개발 및 실증지원을 위하여 산업통상부와 강원특별자치도 및 원주시가 지원하는「2026년 의료기기 반도체 관련실증 지원 프로그램」을",
       "published_at": "2026-09-07",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -4050,7 +3768,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "공조부품, 센서 및 지능형(AI) 제어 모듈 산업의 글로벌 시장경쟁력 강화를 위하여 추진하고 있는 「글로벌 시장 대응 AI기반 공조부품 성능평가 인프라 고도화 지원사업」을 아래와 ",
+      "summary": "공조부품, 센서 및 지능형(AI) 제어 모듈 산업의 글로벌 시장경쟁력 강화를 위하여 추진하고 있는 「글로벌 시장 대응 AI기반 공조부품 성능평가 인프라 고도화 지원사업」을 아래와",
       "published_at": "2026-09-07",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -4085,7 +3803,7 @@
       "todo": [
         "신청 요건과 일정은 공식 원문에서 확인하세요."
       ],
-      "summary": "창원시 소재 기업의 기술적 애로해소 및 사업화 지원을 통해 창원 강소특구 특화분야산업을 육성하기 위하여 2026년 강소특구 이노테크 기업육성(AI-CNC 기반 제품 실증 및 성능 ",
+      "summary": "창원시 소재 기업의 기술적 애로해소 및 사업화 지원을 통해 창원 강소특구 특화분야산업을 육성하기 위하여 2026년 강소특구 이노테크 기업육성(AI-CNC 기반 제품 실증 및 성능",
       "published_at": "2026-08-28",
       "first_seen_at": "2026-12-03T12:03:57+09:00",
       "last_seen_at": "2026-12-24T01:31:21+09:00",
@@ -5415,6 +5133,6 @@
       "coverage_priority": false
     }
   ],
-  "last_attempt_at": "2026-12-24T01:31:27+09:00",
+  "last_attempt_at": "2026-12-24T12:10:35+09:00",
   "excerpt_max": 100
 }
